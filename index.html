@@ -257,6 +257,10 @@ nav button.active:after{
 @media(max-width:560px){.about-contact{margin-top:54px;padding-top:23px}.contact-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.contact-link{min-height:142px;padding:13px 11px}.contact-link small{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.contact-link,.contact-reveal{transition:none}.contact-link:hover{transform:none}.contact-reveal{opacity:1;transform:none}}
 
+
+/* Small external-link marker in the upper-right corner of contact cards */
+.contact-link::after{content:"↗";position:absolute;top:11px;right:13px;color:var(--muted);font:14px/1 "DM Mono",monospace;opacity:.72;transition:color .2s,transform .2s,opacity .2s;pointer-events:none}
+.contact-link:hover::after{color:var(--text);opacity:1;transform:translate(2px,-2px)}
 </style></head>
 <body><div class="shell">
 <header><div class="brand-space" aria-hidden="true"></div>
