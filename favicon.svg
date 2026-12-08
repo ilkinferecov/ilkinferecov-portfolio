@@ -9,14 +9,14 @@
       <stop offset=".5" stop-color="#d49aff"/>
       <stop offset="1" stop-color="#7020ef"/>
     </linearGradient>
-    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
-      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+    <filter id="glow" x="-100%" y="-20%" width="300%" height="140%">
+      <feGaussianBlur stdDeviation="1.2" result="blur"/>
       <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
   </defs>
   <rect x="2" y="2" width="60" height="60" rx="13" fill="#050506" stroke="#34343b" stroke-width="1.1"/>
-  <circle cx="17" cy="22" r="3.1" fill="url(#letters)"/>
-  <rect x="14" y="28" width="6" height="22" rx=".5" fill="url(#letters)"/>
-  <path d="M36 28h15v4.8H41v5.2h9.5v4.7H41V50h-5z" fill="url(#letters)"/>
-  <path d="M13 8.5 17 6.5 52 55.5 48 57.5Z" fill="url(#slash)" filter="url(#glow)"/>
+  <circle cx="14.8" cy="22" r="2.7" fill="url(#letters)"/>
+  <rect x="12.2" y="28" width="5.2" height="22" rx=".5" fill="url(#letters)"/>
+  <path d="M39 28h12v4.8H44v5.2h7v4.7h-7V50h-5z" fill="url(#letters)"/>
+  <path d="M25.5 8.5 34.5 55.5" fill="none" stroke="url(#slash)" stroke-width="3" stroke-linecap="round" filter="url(#glow)"/>
 </svg>
