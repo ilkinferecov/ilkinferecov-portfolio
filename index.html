@@ -155,20 +155,35 @@ nav button.active:after{
   nav button{font-size:12px}
 }
 
-/* Horizontal contact links */
+/* About contact cards: recognizable brand marks, copy controls and scroll reveal */
 .about-contact{margin-top:76px;padding:27px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr;gap:22px;max-width:1100px}
 .contact-copy .kicker{margin:0 0 13px;font-size:10px;letter-spacing:.16em}
 .contact-copy h2{font:700 clamp(23px,2.6vw,30px)/1.2 "Plus Jakarta Sans",Arial,sans-serif;letter-spacing:-.045em;margin:0 0 10px}
 .contact-copy p{font-size:12px;line-height:1.8;color:var(--muted);max-width:650px;margin:0}
 .contact-links{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-.contact-link{display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-width:0;min-height:112px;padding:15px 13px;border:1px solid var(--line);background:var(--panel);color:var(--text);text-decoration:none;transition:transform .22s ease,border-color .22s ease,background .22s ease}
+.contact-link{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:13px;min-width:0;min-height:150px;padding:15px 13px 12px;border:1px solid var(--line);background:var(--panel);color:var(--text);transition:transform .22s ease,border-color .22s ease,background .22s ease,opacity .65s ease}
 .contact-link:hover{transform:translateY(-3px);border-color:var(--accent)}
-.contact-icon{width:29px;height:29px;flex:none;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;font:600 12px "Plus Jakarta Sans",Arial,sans-serif;color:var(--accent)}
+.contact-main{display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-width:0;color:inherit;text-decoration:none;flex:1}
+.contact-icon{width:32px;height:32px;flex:none;display:grid;place-items:center;border:1px solid var(--line);border-radius:9px;color:var(--text);background:var(--soft)}
+.contact-icon svg{width:17px;height:17px;display:block;fill:currentColor}
+.contact-icon.email svg,.contact-icon.instagram svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.contact-icon.instagram .icon-dot{fill:currentColor;stroke:none}
 .contact-link strong{font:600 12px "Plus Jakarta Sans",Arial,sans-serif}
 .contact-link small{font:10px/1.55 "DM Mono",monospace;color:var(--muted);overflow-wrap:anywhere}
+.copy-contact{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--muted);padding:4px 0;font:10px "DM Mono",monospace;cursor:pointer;transition:color .2s}
+.copy-contact:hover,.copy-contact:focus-visible{color:var(--text)}
+.copy-contact svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.copy-status{position:absolute;right:12px;bottom:14px;font:9px "DM Mono",monospace;color:var(--accent)}
+.contact-reveal{opacity:0;transform:translateY(18px);transition:opacity .65s cubic-bezier(.2,.7,.2,1),transform .65s cubic-bezier(.2,.7,.2,1)}
+.contact-reveal.is-visible{opacity:1;transform:translateY(0)}
+.contact-links .contact-link:nth-child(1){transition-delay:.02s}
+.contact-links .contact-link:nth-child(2){transition-delay:.10s}
+.contact-links .contact-link:nth-child(3){transition-delay:.18s}
+.contact-links .contact-link:nth-child(4){transition-delay:.26s}
+.contact-links .contact-link:nth-child(5){transition-delay:.34s}
 @media(max-width:900px){.contact-links{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:560px){.about-contact{margin-top:54px;padding-top:23px}.contact-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.contact-link{min-height:104px;padding:13px 11px}.contact-link small{font-size:9px}}
-@media(prefers-reduced-motion:reduce){.contact-link{transition:none}.contact-link:hover{transform:none}}
+@media(max-width:560px){.about-contact{margin-top:54px;padding-top:23px}.contact-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.contact-link{min-height:142px;padding:13px 11px}.contact-link small{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.contact-link,.contact-reveal{transition:none}.contact-link:hover{transform:none}.contact-reveal{opacity:1;transform:none}}
 </style></head>
 <body><div class="shell">
 <header><div class="brand-space" aria-hidden="true"></div>
@@ -177,19 +192,74 @@ nav button.active:after{
 <main>
 <section class="view active" id="about"><div class="about-layout"><div class="hero"><div class="kicker" data-az="Kibertəhlükəsizlik · Penetrasiya Testçisi · Red Team" data-en="Cybersecurity · Penetration Tester · Red Team">Kibertəhlükəsizlik · Penetrasiya Testçisi · Red Team</div><h1><span class="name-text">İlkin Fərəcov<span>.</span></span></h1><p class="role" data-az="Penetration Tester &amp; Security Researcher" data-en="Penetration Tester &amp; Security Researcher">Penetration Tester &amp; Security Researcher</p><p class="lead" data-az="Mən İlkin Fərəcov, kibertəhlükəsizlik sahəsində Penetration Testing və Red Team istiqamətləri üzrə praktiki bilik və təcrübəyə malikəm. Veb tətbiqlərin təhlükəsizliyinin qiymətləndirilməsi, şəbəkə infrastrukturlarının təhlili, Active Directory mühitlərində zəifliklərin aşkarlanması və Linux/Windows sistemlərinin təhlükəsizlik testləri üzrə praktiki təcrübəm var." data-en="I am İlkin Fərəcov, with practical knowledge and experience in Penetration Testing and Red Team operations. I have hands-on experience assessing web application security, analyzing network infrastructure, identifying vulnerabilities in Active Directory environments, and conducting security tests on Linux and Windows systems.">Mən İlkin Fərəcov, kibertəhlükəsizlik sahəsində Penetration Testing və Red Team istiqamətləri üzrə praktiki bilik və təcrübəyə malikəm. Veb tətbiqlərin təhlükəsizliyinin qiymətləndirilməsi, şəbəkə infrastrukturlarının təhlili, Active Directory mühitlərində zəifliklərin aşkarlanması və Linux/Windows sistemlərinin təhlükəsizlik testləri üzrə praktiki təcrübəm var.</p></div><div class="about-details"><div class="about-block"><div class="kicker" data-az="İxtisaslaşma istiqamətləri" data-en="Areas of Specialization">İxtisaslaşma istiqamətləri</div><h3>Web Application Security</h3><p data-az="Veb tətbiqlərdə zəifliklərin aşkarlanması, manual testlər, Burp Suite və OWASP metodologiyası." data-en="Identifying vulnerabilities in web applications, manual testing, Burp Suite, and the OWASP methodology.">Veb tətbiqlərdə zəifliklərin aşkarlanması, manual testlər, Burp Suite və OWASP metodologiyası.</p></div><div class="about-block"><h3>Active Directory Security</h3><p data-az="Windows domain mühitində enumeration, Kerberos hücum ssenariləri və privilege escalation laboratoriyaları." data-en="Enumeration in Windows domain environments, Kerberos attack scenarios, and privilege escalation labs.">Windows domain mühitində enumeration, Kerberos hücum ssenariləri və privilege escalation laboratoriyaları.</p></div><div class="about-block"><h3>Network &amp; Infrastructure</h3><p data-az="Şəbəkə və infrastrukturun kəşfiyyatı, zəifliklərin qiymətləndirilməsi və təhlükəsizlik testləri." data-en="Network and infrastructure reconnaissance, vulnerability assessment, and security testing.">Şəbəkə və infrastrukturun kəşfiyyatı, zəifliklərin qiymətləndirilməsi və təhlükəsizlik testləri.</p></div></div></div>
 <div class="about-contact">
-  <div class="contact-copy">
+  <div class="contact-copy contact-reveal">
     <div class="kicker" data-az="ƏLAQƏ" data-en="GET IN TOUCH">ƏLAQƏ</div>
     <h2 data-az="Əlaqə saxlayaq." data-en="Let's connect.">Əlaqə saxlayaq.</h2>
     <p data-az="Kibertəhlükəsizlik, penetrasiya testləri, Red Team və peşəkar əməkdaşlıq barədə mənimlə əlaqə saxlaya bilərsiniz." data-en="Feel free to contact me about cybersecurity, penetration testing, Red Team, and professional collaboration.">Kibertəhlükəsizlik, penetrasiya testləri, Red Team və peşəkar əməkdaşlıq barədə mənimlə əlaqə saxlaya bilərsiniz.</p>
   </div>
   <div class="contact-links">
-    <a class="contact-link" href="mailto:contact@ilkinferecov.com"><span class="contact-icon" aria-hidden="true">✉</span><strong>Email</strong><small>contact@ilkinferecov.com</small></a>
-    <a class="contact-link" href="https://www.linkedin.com/in/ilkinferecov/" target="_blank" rel="noreferrer"><span class="contact-icon" aria-hidden="true">in</span><strong>LinkedIn</strong><small>linkedin.com/in/ilkinferecov</small></a>
-    <a class="contact-link" href="https://github.com/ilkinferecov" target="_blank" rel="noreferrer"><span class="contact-icon" aria-hidden="true">⌘</span><strong>GitHub</strong><small>github.com/ilkinferecov</small></a>
-    <a class="contact-link" href="https://ilkinferecov.medium.com/" target="_blank" rel="noreferrer"><span class="contact-icon" aria-hidden="true">M</span><strong>Medium</strong><small>ilkinferecov.medium.com</small></a>
-    <a class="contact-link" href="https://www.instagram.com/_ilkinferecov_/" target="_blank" rel="noreferrer"><span class="contact-icon" aria-hidden="true">◎</span><strong>Instagram</strong><small>instagram.com/_ilkinferecov_</small></a>
+    <div class="contact-link contact-reveal">
+      <a class="contact-main" href="mailto:contact@ilkinferecov.com"  aria-label="Email">
+        <span class="contact-icon email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>
+        <strong>Email</strong>
+        <small>contact@ilkinferecov.com</small>
+      </a>
+      <button class="copy-contact" type="button" data-copy="contact@ilkinferecov.com" aria-label="Copy Email">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
+        <span data-az="Kopyala" data-en="Copy">Kopyala</span>
+      </button>
+      <span class="copy-status" aria-live="polite"></span>
+    </div>
+    <div class="contact-link contact-reveal">
+      <a class="contact-main" href="https://www.linkedin.com/in/ilkinferecov/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+        <span class="contact-icon linkedin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2ZM8.3 18H5.8V9.5h2.5ZM7.05 8.35a1.45 1.45 0 1 1 0-2.9 1.45 1.45 0 0 1 0 2.9ZM18.2 18h-2.5v-4.15c0-.99-.02-2.26-1.38-2.26-1.38 0-1.59 1.08-1.59 2.19V18h-2.5V9.5h2.4v1.16h.04c.33-.63 1.15-1.29 2.37-1.29 2.53 0 3 1.66 3 3.82Z"/></svg></span>
+        <strong>LinkedIn</strong>
+        <small>linkedin.com/in/ilkinferecov</small>
+      </a>
+      <button class="copy-contact" type="button" data-copy="https://www.linkedin.com/in/ilkinferecov/" aria-label="Copy LinkedIn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
+        <span data-az="Kopyala" data-en="Copy">Kopyala</span>
+      </button>
+      <span class="copy-status" aria-live="polite"></span>
+    </div>
+    <div class="contact-link contact-reveal">
+      <a class="contact-main" href="https://github.com/ilkinferecov" target="_blank" rel="noreferrer" aria-label="GitHub">
+        <span class="contact-icon github"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.08c-3.1.67-3.76-1.31-3.76-1.31-.5-1.28-1.24-1.62-1.24-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.77 2.3 3.77 1.6.1-.72.4-1.21.72-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.24-5.1 5.51.4.35.76 1.03.76 2.08V22c0 .29.2.63.77.52A11.1 11.1 0 0 0 12 .9Z"/></svg></span>
+        <strong>GitHub</strong>
+        <small>github.com/ilkinferecov</small>
+      </a>
+      <button class="copy-contact" type="button" data-copy="https://github.com/ilkinferecov" aria-label="Copy GitHub">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
+        <span data-az="Kopyala" data-en="Copy">Kopyala</span>
+      </button>
+      <span class="copy-status" aria-live="polite"></span>
+    </div>
+    <div class="contact-link contact-reveal">
+      <a class="contact-main" href="https://ilkinferecov.medium.com/" target="_blank" rel="noreferrer" aria-label="Medium">
+        <span class="contact-icon medium"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.54 12c0 3.32-2.7 6.01-6.02 6.01S1.5 15.32 1.5 12s2.7-6.01 6.02-6.01 6.02 2.69 6.02 6.01ZM20.15 12c0 3.12-1.35 5.65-3.02 5.65s-3.02-2.53-3.02-5.65 1.35-5.65 3.02-5.65 3.02 2.53 3.02 5.65ZM22.5 12c0 2.8-.48 5.07-1.08 5.07s-1.08-2.27-1.08-5.07.48-5.07 1.08-5.07S22.5 9.2 22.5 12Z"/></svg></span>
+        <strong>Medium</strong>
+        <small>ilkinferecov.medium.com</small>
+      </a>
+      <button class="copy-contact" type="button" data-copy="https://ilkinferecov.medium.com/" aria-label="Copy Medium">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
+        <span data-az="Kopyala" data-en="Copy">Kopyala</span>
+      </button>
+      <span class="copy-status" aria-live="polite"></span>
+    </div>
+    <div class="contact-link contact-reveal">
+      <a class="contact-main" href="https://www.instagram.com/_ilkinferecov_/" target="_blank" rel="noreferrer" aria-label="Instagram">
+        <span class="contact-icon instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.7" r="1" class="icon-dot"/></svg></span>
+        <strong>Instagram</strong>
+        <small>instagram.com/_ilkinferecov_</small>
+      </a>
+      <button class="copy-contact" type="button" data-copy="https://www.instagram.com/_ilkinferecov_/" aria-label="Copy Instagram">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
+        <span data-az="Kopyala" data-en="Copy">Kopyala</span>
+      </button>
+      <span class="copy-status" aria-live="polite"></span>
+    </div>
   </div>
-</div></section>
+</div></section></section>
 <section class="view" id="skills"><div class="skills-wrap"><div class="kicker" data-az="Texniki istiqamətlər" data-en="Technical focus">Texniki istiqamətlər</div><h2 class="section-title" data-az="Bacarıqlar" data-en="Skills">Bacarıqlar</h2><p class="skills-intro" data-az="Şəbəkə, Linux, veb tətbiq təhlükəsizliyi və Active Directory üzrə laboratoriya və praktiki işlərdə istifadə etdiyim texniki bacarıqlar və alətlər." data-en="Technical skills and tools I use in laboratory exercises and hands-on work across networking, Linux, web application security, and Active Directory.">Şəbəkə, Linux, veb tətbiq təhlükəsizliyi və Active Directory üzrə laboratoriya və praktiki işlərdə istifadə etdiyim texniki bacarıqlar və alətlər.</p><div class="skill-groups">
 <article class="skill-card"><div class="skill-number">01</div><h3>Network &amp; Linux Penetration Testing</h3><ul class="skill-points"><li data-az="Şəbəkə kəşfiyyatı (Network Reconnaissance) və xidmətlərin aşkarlanması (Service Enumeration) vasitəsilə açıq portları, işləyən xidmətləri və mümkün hücum səthini müəyyənləşdirirəm." data-en="I identify open ports, running services, and potential attack surfaces through network reconnaissance and service enumeration.">Şəbəkə kəşfiyyatı (Network Reconnaissance) və xidmətlərin aşkarlanması (Service Enumeration) vasitəsilə açıq portları, işləyən xidmətləri və mümkün hücum səthini müəyyənləşdirirəm.</li><li data-az="Aşkarlanan xidmətlər üzrə zəifliklərin qiymətləndirilməsini (Vulnerability Assessment) aparır, təhlükəsizlik konfiqurasiyalarını nəzarət olunan laboratoriya mühitində təhlil edirəm." data-en="I assess vulnerabilities in discovered services and analyze security configurations in controlled laboratory environments.">Aşkarlanan xidmətlər üzrə zəifliklərin qiymətləndirilməsini (Vulnerability Assessment) aparır, təhlükəsizlik konfiqurasiyalarını nəzarət olunan laboratoriya mühitində təhlil edirəm.</li><li data-az="Linux sistemlərində fayl icazələrini və konfiqurasiyaları yoxlayır, mümkün istismar yollarını (Exploitation) və səlahiyyətlərin yüksəldilməsi (Privilege Escalation) ssenarilərini araşdırıram." data-en="I review file permissions and configurations on Linux systems, and investigate exploitation paths and privilege escalation scenarios.">Linux sistemlərində fayl icazələrini və konfiqurasiyaları yoxlayır, mümkün istismar yollarını (Exploitation) və səlahiyyətlərin yüksəldilməsi (Privilege Escalation) ssenarilərini araşdırıram.</li></ul><div class="tool-list"><span>Nmap</span><span>Kali Linux</span><span>Linux CLI</span><span>Network Reconnaissance</span><span>Enumeration</span><span>Exploitation</span><span>Privilege Escalation</span></div></article>
 <article class="skill-card"><div class="skill-number">02</div><h3>Web Application Penetration Testing</h3><ul class="skill-points"><li data-az="Veb tətbiqlərdə manual təhlükəsizlik testləri aparır, HTTP trafiki təhlil edir, autentifikasiya, avtorizasiya və tətbiq məntiqini yoxlayıram." data-en="I perform manual security testing of web applications, analyze HTTP traffic, and examine authentication, authorization, and application logic.">Veb tətbiqlərdə manual təhlükəsizlik testləri aparır, HTTP trafiki təhlil edir, autentifikasiya, avtorizasiya və tətbiq məntiqini yoxlayıram.</li><li data-az="SQL Injection, Cross-Site Scripting (XSS) və Broken Access Control daxil olmaqla geniş yayılmış zəiflikləri səlahiyyətli test və laboratoriya mühitlərində aşkarlayır və təsdiqləyirəm." data-en="I identify and validate common vulnerabilities, including SQL Injection, Cross-Site Scripting (XSS), and Broken Access Control, in authorized testing and lab environments.">SQL Injection, Cross-Site Scripting (XSS) və Broken Access Control daxil olmaqla geniş yayılmış zəiflikləri səlahiyyətli test və laboratoriya mühitlərində aşkarlayır və təsdiqləyirəm.</li><li data-az="Burp Suite vasitəsilə HTTP sorğularını ələ keçirir, analiz və manipulyasiya edir, tətbiqin təhlükəsizlik mexanizmlərini OWASP Top 10 riskləri üzrə qiymətləndirirəm." data-en="I intercept, analyze, and manipulate HTTP requests with Burp Suite, and assess application security controls against OWASP Top 10 risks.">Burp Suite vasitəsilə HTTP sorğularını ələ keçirir, analiz və manipulyasiya edir, tətbiqin təhlükəsizlik mexanizmlərini OWASP Top 10 riskləri üzrə qiymətləndirirəm.</li></ul><div class="tool-list"><span>Burp Suite Pro</span><span>OWASP Top 10</span><span>HTTP</span><span>SQL Injection</span><span>XSS</span><span>Access Control</span></div></article>
@@ -240,6 +310,24 @@ function animateSection(view){
   cards.forEach(card=>cardObserver.observe(card));
 }
 buttons.forEach(b=>b.addEventListener('click',()=>{buttons.forEach(x=>x.classList.toggle('active',x===b));views.forEach(v=>{v.classList.toggle('active',v.id===b.dataset.view);if(v.id===b.dataset.view)animateSection(v);});}));
+const contactRevealItems=[...document.querySelectorAll('.about-contact .contact-reveal')];
+if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const contactObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');contactObserver.unobserve(entry.target);}}),{threshold:.12,rootMargin:'0px 0px -5% 0px'});
+  contactRevealItems.forEach(el=>contactObserver.observe(el));
+}else{contactRevealItems.forEach(el=>el.classList.add('is-visible'));}
+document.querySelectorAll('.copy-contact').forEach(button=>button.addEventListener('click',async()=>{
+  const value=button.dataset.copy, label=button.querySelector('span'), status=button.parentElement.querySelector('.copy-status');
+  const original=label.textContent;
+  try{
+    if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value);}
+    else{const field=document.createElement('textarea');field.value=value;field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.select();const ok=document.execCommand('copy');field.remove();if(!ok)throw new Error('Copy failed');}
+    label.textContent=lang==='az'?'Kopyalandı':'Copied';
+    status.textContent='✓';
+    button.setAttribute('aria-label',lang==='az'?'Kopyalandı':'Copied');
+  }catch(error){label.textContent=lang==='az'?'Alınmadı':'Failed';status.textContent='';}
+  window.setTimeout(()=>{label.textContent=lang==='az'?'Kopyala':'Copy';button.setAttribute('aria-label',original);status.textContent='';},1800);
+}));
+
 let lang='az';
 function setLanguage(next){lang=next;document.documentElement.lang=lang;document.querySelectorAll('[data-az]').forEach(el=>el.textContent=el.dataset[lang]);buttons.forEach(b=>b.textContent=b.dataset[lang]);document.getElementById('lang-az').classList.toggle('active',lang==='az');document.getElementById('lang-en').classList.toggle('active',lang==='en');document.getElementById('lang-az').setAttribute('aria-pressed',String(lang==='az'));document.getElementById('lang-en').setAttribute('aria-pressed',String(lang==='en'));}
 document.getElementById('lang-az').addEventListener('click',()=>setLanguage('az'));
