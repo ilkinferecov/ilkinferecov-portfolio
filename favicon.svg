@@ -1,25 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
-    <linearGradient id="letters" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="white" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#fff"/>
-      <stop offset="1" stop-color="#c9c9d1"/>
+      <stop offset="1" stop-color="#d5d5dc"/>
     </linearGradient>
-    <linearGradient id="slash" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#7c24ff"/>
-      <stop offset=".5" stop-color="#d49aff"/>
-      <stop offset="1" stop-color="#7020ef"/>
+    <linearGradient id="violet" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#4b0bbd"/>
+      <stop offset=".52" stop-color="#c15cff"/>
+      <stop offset="1" stop-color="#6515e8"/>
     </linearGradient>
-    <filter id="glow" x="-100%" y="-20%" width="300%" height="140%">
-      <feGaussianBlur stdDeviation="1.1" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    <filter id="glow" x="-80%" y="-30%" width="260%" height="160%">
+      <feGaussianBlur stdDeviation="1.15" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
   </defs>
-  <rect x="2" y="2" width="60" height="60" rx="13" fill="#050506" stroke="#34343b" stroke-width="1.1"/>
-  <!-- F above the slash -->
-  <path d="M39 11h14v4.8H44v5.2h8v4.7h-8V33h-5z" fill="url(#letters)"/>
-  <!-- I below the slash -->
-  <circle cx="12.5" cy="37.5" r="2.8" fill="url(#letters)"/>
-  <rect x="9.8" y="43" width="5.4" height="14" rx=".5" fill="url(#letters)"/>
-  <!-- Clear diagonal separator, not crossing either letter -->
-  <path d="M22 56 38 8" fill="none" stroke="url(#slash)" stroke-width="3" stroke-linecap="round" filter="url(#glow)"/>
+  <rect width="64" height="64" rx="13" fill="#030304"/>
+  <path d="M19 54 49 19" fill="none" stroke="url(#violet)" stroke-width="2.4" stroke-linecap="round" filter="url(#glow)"/>
+  <path d="M23 22h5.2v3.3H23z" fill="url(#white)"/>
+  <path d="M23 28h5.2v16.5L23 49z" fill="url(#white)"/>
+  <path d="M38 28h17v4.2H43v4.1h10v4H43v9.2h-5z" fill="url(#white)"/>
 </svg>
