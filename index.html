@@ -69,10 +69,10 @@ const buttons=[...document.querySelectorAll('nav button')],views=[...document.qu
 function animateSection(view){
   if(view.id==='about')return;
   const title=view.querySelector('.section-title');
-  if(title){title.classList.remove('typing-title');void title.offsetWidth;title.classList.add('typing-title');}
+  if(title){title.classList.remove('typing-title');title.style.animationDelay='';void title.offsetWidth;title.style.animationDelay='.22s';title.classList.add('typing-title');}
   const items=[...view.querySelectorAll('.kicker,.skills-intro,.skill-card,.projects-intro,.project-card,.section-copy,.cert-intro,.cert-card')];
-  items.forEach((el,i)=>{el.classList.remove('section-rise');el.style.animationDelay='';});
-  items.forEach((el,i)=>{void el.offsetWidth;el.style.animationDelay=Math.min(i*.07,.7)+'s';el.classList.add('section-rise');});
+  items.forEach(el=>{el.classList.remove('section-rise');el.style.animationDelay='';});
+  items.forEach((el,i)=>{void el.offsetWidth;el.style.animationDelay=(.48+Math.min(i*.09,.8))+'s';el.classList.add('section-rise');});
 }
 buttons.forEach(b=>b.addEventListener('click',()=>{buttons.forEach(x=>x.classList.toggle('active',x===b));views.forEach(v=>{v.classList.toggle('active',v.id===b.dataset.view);if(v.id===b.dataset.view)animateSection(v);});}));
 let lang='az';
