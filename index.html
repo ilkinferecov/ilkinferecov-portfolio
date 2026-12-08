@@ -187,7 +187,8 @@ nav button.active:after{
 .contact-links .contact-link:nth-child(3){transition-delay:.58s}
 .contact-links .contact-link:nth-child(4){transition-delay:.78s}
 .contact-links .contact-link:nth-child(5){transition-delay:.98s}
-.about-contact.contact-started .contact-reveal{opacity:1;transform:translateY(0)}
+.about-contact.contact-started .contact-copy{opacity:1;transform:translateY(0)}
+.contact-links .contact-link.is-visible{opacity:1;transform:translateY(0)}
 @media(max-width:900px){.contact-links{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){.about-contact{margin-top:54px;padding-top:23px}.contact-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.contact-link{min-height:142px;padding:13px 11px}.contact-link small{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.contact-link,.contact-reveal{transition:none}.contact-link:hover{transform:none}.contact-reveal{opacity:1;transform:none}}
@@ -321,10 +322,26 @@ buttons.forEach(b=>b.addEventListener('click',()=>{buttons.forEach(x=>x.classLis
 
 const aboutContact=document.querySelector('.about-contact');
 if(aboutContact){
-  if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    const contactObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){aboutContact.classList.add('contact-started');contactObserver.disconnect();}}),{threshold:.08,rootMargin:'0px 0px -4% 0px'});
-    contactObserver.observe(aboutContact);
-  }else{aboutContact.classList.add('contact-started');}
+  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduceMotion){
+    aboutContact.classList.add('contact-started');
+    aboutContact.querySelectorAll('.contact-link').forEach(card=>card.classList.add('is-visible'));
+  }else{
+    // Let the About introduction and specialization blocks finish first.
+    window.setTimeout(()=>aboutContact.classList.add('contact-started'),3150);
+    const contactCards=[...aboutContact.querySelectorAll('.contact-link')];
+    if('IntersectionObserver' in window){
+      const contactCardObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('is-visible');
+          contactCardObserver.unobserve(entry.target);
+        }
+      }),{threshold:.08,rootMargin:'0px 0px -5% 0px'});
+      contactCards.forEach(card=>contactCardObserver.observe(card));
+    }else{
+      contactCards.forEach(card=>card.classList.add('is-visible'));
+    }
+  }
 }
 document.querySelectorAll('.copy-contact').forEach(button=>button.addEventListener('click',async()=>{
   const value=button.dataset.copy, label=button.querySelector('span'), status=button.parentElement.querySelector('.copy-status');
