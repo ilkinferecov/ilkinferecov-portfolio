@@ -155,26 +155,20 @@ nav button.active:after{
   nav button{font-size:12px}
 }
 
-/* Project emphasis and About-page contact section */
-.about-contact{margin-top:76px;padding:27px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,.9fr) minmax(320px,1fr);gap:42px;align-items:center;max-width:980px}
+/* Horizontal contact links */
+.about-contact{margin-top:76px;padding:27px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr;gap:22px;max-width:1100px}
 .contact-copy .kicker{margin:0 0 13px;font-size:10px;letter-spacing:.16em}
 .contact-copy h2{font:700 clamp(23px,2.6vw,30px)/1.2 "Plus Jakarta Sans",Arial,sans-serif;letter-spacing:-.045em;margin:0 0 10px}
-.contact-copy p{font-size:12px;line-height:1.8;color:var(--muted);max-width:420px;margin:0}
-.contact-links{display:grid;gap:9px}
-.contact-link{display:flex;align-items:center;gap:13px;min-width:0;padding:14px 15px;border:1px solid var(--line);background:var(--panel);color:var(--text);text-decoration:none;transition:transform .22s ease,border-color .22s ease,background .22s ease}
-.contact-link:hover{transform:translateY(-2px);border-color:var(--accent)}
-.contact-icon{width:31px;height:31px;flex:none;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;font:600 13px "Plus Jakarta Sans",Arial,sans-serif;color:var(--accent)}
-.contact-link>span:nth-child(2){display:grid;gap:5px;min-width:0}
-.contact-link small{font:500 9px "DM Mono",monospace;letter-spacing:.13em;color:var(--muted)}
-.contact-link strong{font:600 12px "Plus Jakarta Sans",Arial,sans-serif;overflow-wrap:anywhere}
-.contact-arrow{margin-left:auto;color:var(--muted);font-size:14px;transition:transform .2s}
-.contact-link:hover .contact-arrow{transform:translate(2px,-2px);color:var(--accent)}
-.project-card{transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease}
-.project-card:hover{transform:translateY(-3px);border-color:var(--accent)}
-.project-score{gap:0;border-color:color-mix(in srgb,var(--accent) 45%,var(--line));background:var(--soft);color:var(--text);padding:7px 11px;font-size:13px;font-weight:700;letter-spacing:.015em}
-.project-score::before{color:var(--accent);font-size:9px;font-weight:500;letter-spacing:.1em}
-@media(max-width:760px){.about-contact{grid-template-columns:1fr;gap:20px;margin-top:54px;padding-top:23px}}
-@media(prefers-reduced-motion:reduce){.contact-link,.project-card{transition:none}.contact-link:hover,.project-card:hover{transform:none}}
+.contact-copy p{font-size:12px;line-height:1.8;color:var(--muted);max-width:650px;margin:0}
+.contact-links{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.contact-link{display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-width:0;min-height:112px;padding:15px 13px;border:1px solid var(--line);background:var(--panel);color:var(--text);text-decoration:none;transition:transform .22s ease,border-color .22s ease,background .22s ease}
+.contact-link:hover{transform:translateY(-3px);border-color:var(--accent)}
+.contact-icon{width:29px;height:29px;flex:none;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;font:600 12px "Plus Jakarta Sans",Arial,sans-serif;color:var(--accent)}
+.contact-link strong{font:600 12px "Plus Jakarta Sans",Arial,sans-serif}
+.contact-link small{font:10px/1.55 "DM Mono",monospace;color:var(--muted);overflow-wrap:anywhere}
+@media(max-width:900px){.contact-links{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.about-contact{margin-top:54px;padding-top:23px}.contact-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.contact-link{min-height:104px;padding:13px 11px}.contact-link small{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.contact-link{transition:none}.contact-link:hover{transform:none}}
 </style></head>
 <body><div class="shell">
 <header><div class="brand-space" aria-hidden="true"></div>
@@ -186,11 +180,14 @@ nav button.active:after{
   <div class="contact-copy">
     <div class="kicker" data-az="ƏLAQƏ" data-en="GET IN TOUCH">ƏLAQƏ</div>
     <h2 data-az="Əlaqə saxlayaq." data-en="Let's connect.">Əlaqə saxlayaq.</h2>
-    <p data-az="Peşəkar əməkdaşlıq, layihələr və kibertəhlükəsizlik mövzularında mənimlə əlaqə saxlaya bilərsiniz." data-en="Feel free to reach out about professional opportunities, projects, and cybersecurity.">Peşəkar əməkdaşlıq, layihələr və kibertəhlükəsizlik mövzularında mənimlə əlaqə saxlaya bilərsiniz.</p>
+    <p data-az="Kibertəhlükəsizlik, penetrasiya testləri, Red Team və peşəkar əməkdaşlıq barədə mənimlə əlaqə saxlaya bilərsiniz." data-en="Feel free to contact me about cybersecurity, penetration testing, Red Team, and professional collaboration.">Kibertəhlükəsizlik, penetrasiya testləri, Red Team və peşəkar əməkdaşlıq barədə mənimlə əlaqə saxlaya bilərsiniz.</p>
   </div>
   <div class="contact-links">
-    <a class="contact-link" href="mailto:contact@ilkinferecov.com"><span class="contact-icon" aria-hidden="true">↗</span><span><small data-az="E-POÇT" data-en="EMAIL">E-POÇT</small><strong>contact@ilkinferecov.com</strong></span><span class="contact-arrow">↗</span></a>
-    <a class="contact-link" href="https://www.linkedin.com/in/ilkinferecov/" target="_blank" rel="noreferrer"><span class="contact-icon" aria-hidden="true">in</span><span><small>LINKEDIN</small><strong data-az="LinkedIn profilim" data-en="My LinkedIn profile">LinkedIn profilim</strong></span><span class="contact-arrow">↗</span></a>
+    <a class="contact-link" href="mailto:contact@ilkinferecov.com"><span class="contact-icon" aria-hidden="true">✉</span><strong>Email</strong><small>contact@ilkinferecov.com</small></a>
+    <a class="contact-link" href="https://www.linkedin.com/in/ilkinferecov/" target="_blank" rel="noreferrer"><span class="contact-icon" aria-hidden="true">in</span><strong>LinkedIn</strong><small>linkedin.com/in/ilkinferecov</small></a>
+    <a class="contact-link" href="https://github.com/ilkinferecov" target="_blank" rel="noreferrer"><span class="contact-icon" aria-hidden="true">⌘</span><strong>GitHub</strong><small>github.com/ilkinferecov</small></a>
+    <a class="contact-link" href="https://ilkinferecov.medium.com/" target="_blank" rel="noreferrer"><span class="contact-icon" aria-hidden="true">M</span><strong>Medium</strong><small>ilkinferecov.medium.com</small></a>
+    <a class="contact-link" href="https://www.instagram.com/_ilkinferecov_/" target="_blank" rel="noreferrer"><span class="contact-icon" aria-hidden="true">◎</span><strong>Instagram</strong><small>instagram.com/_ilkinferecov_</small></a>
   </div>
 </div></section>
 <section class="view" id="skills"><div class="skills-wrap"><div class="kicker" data-az="Texniki istiqamətlər" data-en="Technical focus">Texniki istiqamətlər</div><h2 class="section-title" data-az="Bacarıqlar" data-en="Skills">Bacarıqlar</h2><p class="skills-intro" data-az="Şəbəkə, Linux, veb tətbiq təhlükəsizliyi və Active Directory üzrə laboratoriya və praktiki işlərdə istifadə etdiyim texniki bacarıqlar və alətlər." data-en="Technical skills and tools I use in laboratory exercises and hands-on work across networking, Linux, web application security, and Active Directory.">Şəbəkə, Linux, veb tətbiq təhlükəsizliyi və Active Directory üzrə laboratoriya və praktiki işlərdə istifadə etdiyim texniki bacarıqlar və alətlər.</p><div class="skill-groups">
