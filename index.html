@@ -328,7 +328,7 @@ if(aboutContact){
     aboutContact.querySelectorAll('.contact-link').forEach(card=>card.classList.add('is-visible'));
   }else{
     // Let the About introduction and specialization blocks finish first.
-    window.setTimeout(()=>aboutContact.classList.add('contact-started'),4500);
+    window.setTimeout(()=>aboutContact.classList.add('contact-started'),2850);
     const contactCards=[...aboutContact.querySelectorAll('.contact-link')];
     if('IntersectionObserver' in window){
       const contactCardObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
