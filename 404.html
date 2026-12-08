@@ -10,66 +10,66 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#000;--panel:#080808;--text:#f5f5f5;--muted:#858585;--line:#1b1b1b;--accent:#d0d0d0;--soft:#0d0d0d}
-:root.light{color-scheme:light;--bg:#F7F7F5;--panel:#fff;--text:#171918;--muted:#6D726F;--line:#E7E8E4;--accent:#536B5B;--soft:#F0F1EE}
+:root{color-scheme:dark;--bg:#000;--panel:#080808;--text:#f4f4f2;--muted:#858585;--line:#202020;--soft:#111}
+:root.light{color-scheme:light;--bg:#f7f7f5;--panel:#fff;--text:#191b19;--muted:#727772;--line:#e3e5e0;--soft:#eeefeb}
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;width:100%}
-body{min-height:100vh;overflow-x:hidden;background:var(--bg);color:var(--text);font-family:"DM Mono",monospace;transition:background .25s,color .25s}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 50% 44%,rgba(255,255,255,.045),transparent 48%),linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:auto,64px 64px,64px 64px}
-:root.light body:before{background:radial-gradient(ellipse at 50% 44%,rgba(83,107,91,.07),transparent 48%),linear-gradient(rgba(23,25,24,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(23,25,24,.035) 1px,transparent 1px);background-size:auto,64px 64px,64px 64px}
-.topbar{height:82px;padding:0 clamp(22px,6vw,88px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:12px;color:var(--text);text-decoration:none;font-family:"Plus Jakarta Sans",sans-serif;font-size:13px;font-weight:700;letter-spacing:-.03em}
-.brand-mark{width:30px;height:30px;border:1px solid var(--line);border-radius:9px;display:grid;place-items:center;font-family:"DM Mono",monospace;font-size:10px;color:var(--muted)}
-.controls{display:flex;align-items:center;gap:16px}
-.switch{display:flex;align-items:center;gap:3px;padding:4px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
-.switch button{height:27px;min-width:31px;padding:0 8px;border:0;border-radius:5px;background:transparent;color:var(--muted);font:10px "DM Mono",monospace;cursor:pointer;transition:background .2s,color .2s}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text)}
+body{min-height:100vh;font-family:"DM Mono",monospace;transition:background .25s,color .25s}
+.top{height:88px;padding:0 clamp(24px,7vw,108px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.wordmark{font:700 13px "Plus Jakarta Sans",sans-serif;letter-spacing:-.04em;color:var(--text);text-decoration:none}
+.tools{display:flex;gap:10px}
+.switch{display:flex;gap:3px;padding:4px;border:1px solid var(--line);border-radius:7px}
+.switch button{border:0;background:transparent;color:var(--muted);height:27px;min-width:30px;padding:0 7px;border-radius:4px;font:10px "DM Mono",monospace;cursor:pointer}
 .switch button.active{background:var(--soft);color:var(--text)}
-main{min-height:calc(100vh - 82px);display:grid;place-items:center;padding:64px 22px 76px}
-.error{width:min(100%,760px);text-align:center;position:relative}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--muted);font-size:10px;letter-spacing:.16em;text-transform:uppercase}
-.eyebrow:before{content:"";width:22px;height:1px;background:var(--muted)}
-.eyebrow:after{content:"";width:22px;height:1px;background:var(--muted)}
-.number-wrap{position:relative;width:min(100%,580px);margin:22px auto 26px}
-.number{margin:0;font-family:"Plus Jakarta Sans",sans-serif;font-size:clamp(150px,31vw,280px);line-height:.86;font-weight:800;letter-spacing:-.105em;color:var(--text);user-select:none}
-.number span{display:inline-block;background:linear-gradient(180deg,var(--text) 15%,var(--muted) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.orbit{position:absolute;width:clamp(150px,25vw,220px);height:clamp(150px,25vw,220px);border:1px solid color-mix(in srgb,var(--muted) 24%,transparent);border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}
-.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid color-mix(in srgb,var(--muted) 18%,transparent);border-radius:50%;inset:15px}
-.orbit:after{inset:31px;border-style:dashed;animation:spin 36s linear infinite}
-.orbit-dot{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--accent);top:18%;right:23%;box-shadow:0 0 16px var(--muted)}
-@keyframes spin{to{transform:rotate(360deg)}}
-h1{margin:0;font-family:"Plus Jakarta Sans",sans-serif;font-size:clamp(25px,4vw,38px);line-height:1.2;letter-spacing:-.055em;font-weight:700}
-.description{max-width:460px;margin:15px auto 0;color:var(--muted);font-size:12px;line-height:1.9}
-.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:31px}
-.action{min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:0 18px;border:1px solid var(--line);border-radius:8px;text-decoration:none;font:11px "DM Mono",monospace;color:var(--text);background:var(--panel);transition:transform .2s,border-color .2s,background .2s}
-.action.primary{background:var(--text);color:var(--bg);border-color:var(--text)}
-.action:hover{transform:translateY(-2px);border-color:var(--muted)}
-.action svg{width:15px;height:15px}
-.footnote{margin-top:55px;padding-top:17px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;color:var(--muted);font-size:9px;letter-spacing:.08em;text-transform:uppercase}
-@media(max-width:560px){.topbar{height:70px;padding:0 18px}.brand{font-size:11px}.controls{gap:8px}.switch button{min-width:28px;padding:0 6px}main{min-height:calc(100vh - 70px);padding:48px 20px 55px}.number-wrap{margin:28px auto 30px}.description{font-size:11px}.actions{flex-direction:column}.action{width:100%}.footnote{font-size:8px;margin-top:42px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+main{min-height:calc(100vh - 88px);display:flex;align-items:center;justify-content:center;padding:70px 7vw 80px}
+.layout{width:min(100%,1050px);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(35px,8vw,115px)}
+.visual{min-height:390px;display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--line);position:relative}
+.visual:before{content:"";position:absolute;left:0;top:12%;width:38px;height:2px;background:var(--muted)}
+.code{font:800 clamp(150px,22vw,270px)/.85 "Plus Jakarta Sans",sans-serif;letter-spacing:-.12em;color:var(--text);margin:20px 0 22px -13px}
+.code span:last-child{color:var(--muted)}
+.visual-note{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.visual-note i{width:6px;height:6px;border-radius:50%;background:var(--muted);display:block}
+.copy{max-width:430px}
+.label{font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:var(--muted);margin-bottom:22px}
+h1{font:700 clamp(30px,4vw,48px)/1.12 "Plus Jakarta Sans",sans-serif;letter-spacing:-.065em;margin:0;max-width:420px}
+.description{font-size:12px;line-height:2;color:var(--muted);margin:20px 0 0;max-width:390px}
+.actions{display:flex;align-items:center;gap:23px;margin-top:36px;flex-wrap:wrap}
+.home{display:inline-flex;align-items:center;gap:11px;min-height:46px;padding:0 17px;background:var(--text);color:var(--bg);text-decoration:none;border:1px solid var(--text);border-radius:5px;font-size:11px;transition:opacity .2s,transform .2s}
+.home:hover{opacity:.86;transform:translateY(-2px)}
+.back{font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);padding:0 0 5px;transition:color .2s,border-color .2s}
+.back:hover{color:var(--text);border-color:var(--muted)}
+.home svg{width:14px;height:14px}
+.bottom{position:fixed;left:clamp(24px,7vw,108px);right:clamp(24px,7vw,108px);bottom:25px;display:flex;justify-content:space-between;color:var(--muted);font-size:9px;letter-spacing:.1em;text-transform:uppercase}
+@media(max-width:680px){.top{height:72px;padding:0 22px}main{min-height:calc(100vh - 72px);padding:50px 24px 90px}.layout{grid-template-columns:1fr;gap:30px}.visual{min-height:0;border-right:0;border-bottom:1px solid var(--line);padding-bottom:24px}.visual:before{top:0}.code{font-size:clamp(130px,39vw,210px);margin:20px 0 15px -7px}.label{margin-bottom:15px}.description{font-size:11px}.actions{margin-top:27px}.bottom{left:24px;right:24px;bottom:18px;font-size:8px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
 </style>
 </head>
 <body>
-<header class="topbar">
-<a class="brand" href="/" aria-label="İlkin Fərəcov — ana səhifə"><span class="brand-mark">IF</span><span>İLKİN FƏRƏCOV</span></a>
-<div class="controls">
+<header class="top">
+<a class="wordmark" href="/">İLKİN FƏRƏCOV</a>
+<div class="tools">
 <div class="switch" role="group" aria-label="Language"><button id="az" class="active" type="button" aria-pressed="true">AZ</button><button id="en" type="button" aria-pressed="false">EN</button></div>
-<div class="switch" role="group" aria-label="Appearance"><button id="light" type="button" aria-label="Light mode" title="Light mode" aria-pressed="false">☼</button><button id="dark" class="active" type="button" aria-label="Dark mode" title="Dark mode" aria-pressed="true">◐</button></div>
+<div class="switch" role="group" aria-label="Appearance"><button id="light" type="button" aria-label="Light mode" title="Light mode">☼</button><button id="dark" class="active" type="button" aria-label="Dark mode" title="Dark mode">◐</button></div>
 </div>
 </header>
 <main>
-<section class="error" aria-labelledby="title">
-<div class="eyebrow" data-az="Xəta kodu · 404" data-en="Error code · 404">Xəta kodu · 404</div>
-<div class="number-wrap" aria-hidden="true"><div class="orbit"><i class="orbit-dot"></i></div><p class="number"><span>4</span><span>0</span><span>4</span></p></div>
-<h1 id="title" data-az="Axtardığın səhifə burada deyil." data-en="The page you're looking for isn't here.">Axtardığın səhifə burada deyil.</h1>
-<p class="description" data-az="Bu ünvan dəyişdirilmiş, silinmiş və ya heç mövcud olmamış ola bilər. Narahat olma — səni doğru istiqamətə qaytaraq." data-en="This address may have changed, been removed, or never existed. No worries — let's get you back on track.">Bu ünvan dəyişdirilmiş, silinmiş və ya heç mövcud olmamış ola bilər. Narahat olma — səni doğru istiqamətə qaytaraq.</p>
-<div class="actions">
-<a class="action primary" href="/" data-az="Ana səhifəyə qayıt" data-en="Back to homepage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 18-6-6 6-6M8 12h13"/></svg><span data-az="Ana səhifəyə qayıt" data-en="Back to homepage">Ana səhifəyə qayıt</span></a>
-<a class="action" href="javascript:history.back()" data-az="Əvvəlki səhifə" data-en="Go back"><span data-az="Əvvəlki səhifə" data-en="Go back">Əvvəlki səhifə</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+<div class="layout">
+<div class="visual" aria-hidden="true">
+<div class="code"><span>4</span><span>0</span><span>4</span></div>
+<div class="visual-note"><i></i><span data-az="Səhifə mövcud deyil" data-en="Page unavailable">Səhifə mövcud deyil</span></div>
 </div>
-<div class="footnote"><span>ILKIN FƏRƏCOV</span><span>NOT FOUND / 404</span><span>© <span id="year"></span></span></div>
+<section class="copy" aria-labelledby="title">
+<div class="label" data-az="Xəta / 404" data-en="Error / 404">Xəta / 404</div>
+<h1 id="title" data-az="Görünür, yolunu azmısan." data-en="Looks like you've lost your way.">Görünür, yolunu azmısan.</h1>
+<p class="description" data-az="Axtardığın səhifə tapılmadı. Ünvanı yoxla və ya əsas səhifəyə qayıdaraq davam et." data-en="The page you're looking for couldn't be found. Check the address or return to the homepage to continue.">Axtardığın səhifə tapılmadı. Ünvanı yoxla və ya əsas səhifəyə qayıdaraq davam et.</p>
+<div class="actions">
+<a class="home" href="/"><span data-az="Ana səhifəyə qayıt" data-en="Return to homepage">Ana səhifəyə qayıt</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+<a class="back" href="javascript:history.back()" data-az="Əvvəlki səhifə" data-en="Go back">Əvvəlki səhifə</a>
+</div>
 </section>
+</div>
 </main>
+<footer class="bottom"><span>ILKIN FƏRƏCOV</span><span>© <span id="year"></span></span></footer>
 <script>
 const az=document.getElementById('az'),en=document.getElementById('en');
 function setLanguage(lang){document.documentElement.lang=lang;document.querySelectorAll('[data-az]').forEach(el=>el.textContent=el.dataset[lang]);az.classList.toggle('active',lang==='az');en.classList.toggle('active',lang==='en');az.setAttribute('aria-pressed',String(lang==='az'));en.setAttribute('aria-pressed',String(lang==='en'));document.title=lang==='az'?'404 — Səhifə tapılmadı | İlkin Fərəcov':'404 — Page not found | İlkin Fərəcov';}
