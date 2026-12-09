@@ -1,0 +1,14 @@
+{
+  "rewrites": [
+    { "source": "/az/about", "destination": "/index.html" },
+    { "source": "/en/about", "destination": "/index.html" },
+    { "source": "/az/skills", "destination": "/index.html" },
+    { "source": "/en/skills", "destination": "/index.html" },
+    { "source": "/az/projects", "destination": "/index.html" },
+    { "source": "/en/projects", "destination": "/index.html" },
+    { "source": "/az/cves", "destination": "/index.html" },
+    { "source": "/en/cves", "destination": "/index.html" },
+    { "source": "/az/certifications", "destination": "/index.html" },
+    { "source": "/en/certifications", "destination": "/index.html" }
+  ]
+}
