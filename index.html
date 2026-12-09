@@ -409,9 +409,13 @@ function updatePageTitle(){
  document.querySelector('meta[name="twitter:description"]').content=data.description;
  document.querySelectorAll('link[data-hreflang]').forEach(el=>el.remove());
  ['az','en'].forEach(language=>{const link=document.createElement('link');link.rel='alternate';link.hreflang=language;link.href='https://ilkinferecov.com'+routePath(language,view);link.dataset.hreflang='true';document.head.appendChild(link);});
- const xdefault=document.createElement('link');xdefault.rel='alternate';xdefault.hreflang='x-default';xdefault.href='https://ilkinferecov.com/az/about';xdefault.dataset.hreflang='true';document.head.appendChild(xdefault);
+ const xdefault=document.createElement('link');xdefault.rel='alternate';xdefault.hreflang='x-default';xdefault.href='https://ilkinferecov.com/haqqimda';xdefault.dataset.hreflang='true';document.head.appendChild(xdefault);
 }
-function routePath(language,view){const slug={cve:'cves',certs:'certifications'}[view]||view;return '/'+language+'/'+slug;}
+function routePath(language,view){
+ const azSlugs={about:'haqqimda',skills:'bacariqlar',projects:'layiheler',cve:'cve-ler',certs:'sertifikatlar'};
+ const enSlugs={about:'about',skills:'skills',projects:'projects',cve:'cves',certs:'certifications'};
+ return '/'+(language==='az'?azSlugs:enSlugs)[view];
+}
 function navigateToView(view,replace=false){
  const next=routePath(lang,view);
  if(replace)history.replaceState({view,lang},'',next);else if(location.pathname!==next)history.pushState({view,lang},'',next);
@@ -420,11 +424,12 @@ function navigateToView(view,replace=false){
  updatePageTitle();
 }
 function readRoute(){
- const parts=location.pathname.split('/').filter(Boolean);
- const language=parts[0]==='en'?'en':'az';
- const candidate=parts[1]||'about';
- const view=({cves:'cve',certifications:'certs'})[candidate]||(['about','skills','projects'].includes(candidate)?candidate:'about');
- return {language,view,needsNormalize:parts.length!==2||!['az','en'].includes(parts[0])||!['about','skills','projects','cves','certifications'].includes(candidate)};
+ const candidate=location.pathname.split('/').filter(Boolean)[0]||'haqqimda';
+ const azRoutes={haqqimda:'about',bacariqlar:'skills',layiheler:'projects','cve-ler':'cve',sertifikatlar:'certs'};
+ const enRoutes={about:'about',skills:'skills',projects:'projects',cves:'cve',certifications:'certs'};
+ if(azRoutes[candidate])return {language:'az',view:azRoutes[candidate],needsNormalize:false};
+ if(enRoutes[candidate])return {language:'en',view:enRoutes[candidate],needsNormalize:false};
+ return {language:'az',view:'about',needsNormalize:true};
 }
 buttons.forEach(b=>b.addEventListener('click',()=>navigateToView(b.dataset.view)));
 window.addEventListener('popstate',()=>{const route=readRoute();setLanguage(route.language,false);navigateToView(route.view,true);});
