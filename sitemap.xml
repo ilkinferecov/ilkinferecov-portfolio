@@ -1,93 +1,93 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://ilkinferecov.com/az/about</loc>
+    <loc>https://ilkinferecov.com/haqqimda</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="az" href="https://ilkinferecov.com/az/about"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ilkinferecov.com/en/about"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ilkinferecov.com/az/about"/>
+    <xhtml:link rel="alternate" hreflang="az" href="https://ilkinferecov.com/haqqimda"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ilkinferecov.com/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ilkinferecov.com/haqqimda"/>
   </url>
   <url>
-    <loc>https://ilkinferecov.com/en/about</loc>
+    <loc>https://ilkinferecov.com/about</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="az" href="https://ilkinferecov.com/az/about"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ilkinferecov.com/en/about"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ilkinferecov.com/az/about"/>
+    <xhtml:link rel="alternate" hreflang="az" href="https://ilkinferecov.com/haqqimda"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ilkinferecov.com/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ilkinferecov.com/haqqimda"/>
   </url>
   <url>
-    <loc>https://ilkinferecov.com/az/skills</loc>
+    <loc>https://ilkinferecov.com/bacariqlar</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="az" href="https://ilkinferecov.com/az/skills"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ilkinferecov.com/en/skills"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ilkinferecov.com/az/skills"/>
+    <xhtml:link rel="alternate" hreflang="az" href="https://ilkinferecov.com/bacariqlar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ilkinferecov.com/skills"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ilkinferecov.com/bacariqlar"/>
   </url>
   <url>
-    <loc>https://ilkinferecov.com/en/skills</loc>
+    <loc>https://ilkinferecov.com/skills</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="az" href="https://ilkinferecov.com/az/skills"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ilkinferecov.com/en/skills"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ilkinferecov.com/az/skills"/>
+    <xhtml:link rel="alternate" hreflang="az" href="https://ilkinferecov.com/bacariqlar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ilkinferecov.com/skills"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ilkinferecov.com/bacariqlar"/>
   </url>
   <url>
-    <loc>https://ilkinferecov.com/az/projects</loc>
+    <loc>https://ilkinferecov.com/layiheler</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="az" href="https://ilkinferecov.com/az/projects"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ilkinferecov.com/en/projects"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ilkinferecov.com/az/projects"/>
+    <xhtml:link rel="alternate" hreflang="az" href="https://ilkinferecov.com/layiheler"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ilkinferecov.com/projects"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ilkinferecov.com/layiheler"/>
   </url>
   <url>
-    <loc>https://ilkinferecov.com/en/projects</loc>
+    <loc>https://ilkinferecov.com/projects</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="az" href="https://ilkinferecov.com/az/projects"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ilkinferecov.com/en/projects"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ilkinferecov.com/az/projects"/>
+    <xhtml:link rel="alternate" hreflang="az" href="https://ilkinferecov.com/layiheler"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ilkinferecov.com/projects"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ilkinferecov.com/layiheler"/>
   </url>
   <url>
-    <loc>https://ilkinferecov.com/az/cves</loc>
+    <loc>https://ilkinferecov.com/cve-ler</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="az" href="https://ilkinferecov.com/az/cves"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ilkinferecov.com/en/cves"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ilkinferecov.com/az/cves"/>
+    <xhtml:link rel="alternate" hreflang="az" href="https://ilkinferecov.com/cve-ler"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ilkinferecov.com/cves"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ilkinferecov.com/cve-ler"/>
   </url>
   <url>
-    <loc>https://ilkinferecov.com/en/cves</loc>
+    <loc>https://ilkinferecov.com/cves</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="az" href="https://ilkinferecov.com/az/cves"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ilkinferecov.com/en/cves"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ilkinferecov.com/az/cves"/>
+    <xhtml:link rel="alternate" hreflang="az" href="https://ilkinferecov.com/cve-ler"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ilkinferecov.com/cves"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ilkinferecov.com/cve-ler"/>
   </url>
   <url>
-    <loc>https://ilkinferecov.com/az/certifications</loc>
+    <loc>https://ilkinferecov.com/sertifikatlar</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="az" href="https://ilkinferecov.com/az/certifications"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ilkinferecov.com/en/certifications"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ilkinferecov.com/az/certifications"/>
+    <xhtml:link rel="alternate" hreflang="az" href="https://ilkinferecov.com/sertifikatlar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ilkinferecov.com/certifications"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ilkinferecov.com/sertifikatlar"/>
   </url>
   <url>
-    <loc>https://ilkinferecov.com/en/certifications</loc>
+    <loc>https://ilkinferecov.com/certifications</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="az" href="https://ilkinferecov.com/az/certifications"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ilkinferecov.com/en/certifications"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ilkinferecov.com/az/certifications"/>
+    <xhtml:link rel="alternate" hreflang="az" href="https://ilkinferecov.com/sertifikatlar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ilkinferecov.com/certifications"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ilkinferecov.com/sertifikatlar"/>
   </url>
 </urlset>
