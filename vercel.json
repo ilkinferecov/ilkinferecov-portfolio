@@ -1,14 +1,96 @@
 {
+  "redirects": [
+    {
+      "source": "/az/about",
+      "destination": "/haqqimda",
+      "permanent": true
+    },
+    {
+      "source": "/en/about",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/az/skills",
+      "destination": "/bacariqlar",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills",
+      "destination": "/skills",
+      "permanent": true
+    },
+    {
+      "source": "/az/projects",
+      "destination": "/layiheler",
+      "permanent": true
+    },
+    {
+      "source": "/en/projects",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/az/cves",
+      "destination": "/cve-ler",
+      "permanent": true
+    },
+    {
+      "source": "/en/cves",
+      "destination": "/cves",
+      "permanent": true
+    },
+    {
+      "source": "/az/certifications",
+      "destination": "/sertifikatlar",
+      "permanent": true
+    },
+    {
+      "source": "/en/certifications",
+      "destination": "/certifications",
+      "permanent": true
+    }
+  ],
   "rewrites": [
-    { "source": "/az/about", "destination": "/index.html" },
-    { "source": "/en/about", "destination": "/index.html" },
-    { "source": "/az/skills", "destination": "/index.html" },
-    { "source": "/en/skills", "destination": "/index.html" },
-    { "source": "/az/projects", "destination": "/index.html" },
-    { "source": "/en/projects", "destination": "/index.html" },
-    { "source": "/az/cves", "destination": "/index.html" },
-    { "source": "/en/cves", "destination": "/index.html" },
-    { "source": "/az/certifications", "destination": "/index.html" },
-    { "source": "/en/certifications", "destination": "/index.html" }
+    {
+      "source": "/haqqimda",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/bacariqlar",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/layiheler",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cve-ler",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/sertifikatlar",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/skills",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/projects",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cves",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/certifications",
+      "destination": "/index.html"
+    }
   ]
 }
