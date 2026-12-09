@@ -387,8 +387,47 @@ function animateSection(view){
   cardObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');cardObserver.unobserve(entry.target);}});},{threshold:.08,rootMargin:'0px 0px -6% 0px'});
   cards.forEach(card=>cardObserver.observe(card));
 }
-function updatePageTitle(){const activeView=document.querySelector('.view.active');const titles={about:{az:'Haqqımda',en:'About'},skills:{az:'Bacarıqlar',en:'Skills'},projects:{az:'Layihələr',en:'Projects'},cve:{az:'CVE-lər',en:'CVEs'},certs:{az:'Sertifikatlar',en:'Certifications'}};const label=titles[activeView?.id]?.[lang]||'İlkin Fərəcov';document.title=label+' - İlkin Fərəcov';}
-buttons.forEach(b=>b.addEventListener('click',()=>{buttons.forEach(x=>x.classList.toggle('active',x===b));views.forEach(v=>{v.classList.toggle('active',v.id===b.dataset.view);if(v.id===b.dataset.view)animateSection(v);});updatePageTitle();}));
+const seoContent={
+ about:{az:{title:'İlkin Fərəcov | Kibertəhlükəsizlik, Pentest və Red Team',description:'İlkin Fərəcov — kibertəhlükəsizlik mütəxəssisi. Penetrasiya testləri, Red Team, CVE araşdırmaları və praktiki təhlükəsizlik layihələri.'},en:{title:'Ilkin Ferecov | Cybersecurity, Penetration Testing & Red Team',description:'Ilkin Ferecov — cybersecurity specialist focused on penetration testing, Red Team operations, vulnerability research, and hands-on security projects.'}},
+ skills:{az:{title:'Bacarıqlar (Skills) | İlkin Fərəcov',description:'İlkin Fərəcovun kibertəhlükəsizlik, şəbəkə, Linux, veb tətbiq təhlükəsizliyi və Active Directory üzrə texniki bacarıqları.'},en:{title:'Skills | Ilkin Ferecov',description:'Technical skills in cybersecurity, network and Linux penetration testing, web application security, and Active Directory.'}},
+ projects:{az:{title:'Layihələr (Projects) | İlkin Fərəcov',description:'İlkin Fərəcovun Red Team, server və veb tətbiq penetrasiya testləri, Active Directory və təhlükəsizlik araşdırmaları üzrə layihələri.'},en:{title:'Projects | Ilkin Ferecov',description:'Hands-on cybersecurity projects by Ilkin Ferecov, including Red Team engagements, server and web application penetration testing, and Active Directory labs.'}},
+ cve:{az:{title:'CVE-lər (CVEs) | İlkin Fərəcov',description:'İlkin Fərəcovun açıqlanmış zəifliklər, CVE qeydləri və kibertəhlükəsizlik araşdırmaları.'},en:{title:'CVEs & Vulnerability Research | Ilkin Ferecov',description:'CVE disclosures, vulnerability research, and security findings by Ilkin Ferecov.'}},
+ certs:{az:{title:'Sertifikatlar (Certifications) | İlkin Fərəcov',description:'İlkin Fərəcovun kibertəhlükəsizlik, Red Team və penetrasiya testləri üzrə sertifikatları və tamamladığı təlimlər.'},en:{title:'Certifications | Ilkin Ferecov',description:'Cybersecurity, Red Team, and penetration testing certifications and completed training by Ilkin Ferecov.'}}
+};
+function updatePageTitle(){
+ const activeView=document.querySelector('.view.active');
+ const view=activeView?.id||'about',data=seoContent[view]?.[lang]||seoContent.about[lang];
+ const canonical='https://ilkinferecov.com'+routePath(lang,view);
+ document.title=data.title;
+ document.documentElement.lang=lang;
+ document.querySelector('meta[name="description"]').content=data.description;
+ document.querySelector('meta[property="og:title"]').content=data.title;
+ document.querySelector('meta[property="og:description"]').content=data.description;
+ document.querySelector('meta[property="og:url"]').content=canonical;
+ document.querySelector('link[rel="canonical"]').href=canonical;
+ document.querySelector('meta[name="twitter:title"]').content=data.title;
+ document.querySelector('meta[name="twitter:description"]').content=data.description;
+ document.querySelectorAll('link[data-hreflang]').forEach(el=>el.remove());
+ ['az','en'].forEach(language=>{const link=document.createElement('link');link.rel='alternate';link.hreflang=language;link.href='https://ilkinferecov.com'+routePath(language,view);link.dataset.hreflang='true';document.head.appendChild(link);});
+ const xdefault=document.createElement('link');xdefault.rel='alternate';xdefault.hreflang='x-default';xdefault.href='https://ilkinferecov.com/az/about';xdefault.dataset.hreflang='true';document.head.appendChild(xdefault);
+}
+function routePath(language,view){const slug={cve:'cves',certs:'certifications'}[view]||view;return '/'+language+'/'+slug;}
+function navigateToView(view,replace=false){
+ const next=routePath(lang,view);
+ if(replace)history.replaceState({view,lang},'',next);else if(location.pathname!==next)history.pushState({view,lang},'',next);
+ buttons.forEach(b=>b.classList.toggle('active',b.dataset.view===view));
+ views.forEach(v=>{v.classList.toggle('active',v.id===view);if(v.id===view)animateSection(v);});
+ updatePageTitle();
+}
+function readRoute(){
+ const parts=location.pathname.split('/').filter(Boolean);
+ const language=parts[0]==='en'?'en':'az';
+ const candidate=parts[1]||'about';
+ const view=({cves:'cve',certifications:'certs'})[candidate]||(['about','skills','projects'].includes(candidate)?candidate:'about');
+ return {language,view,needsNormalize:parts.length!==2||!['az','en'].includes(parts[0])||!['about','skills','projects','cves','certifications'].includes(candidate)};
+}
+buttons.forEach(b=>b.addEventListener('click',()=>navigateToView(b.dataset.view)));
+window.addEventListener('popstate',()=>{const route=readRoute();setLanguage(route.language,false);navigateToView(route.view,true);});
 
 const aboutContact=document.querySelector('.about-contact');
 if(aboutContact){
@@ -427,7 +466,16 @@ document.querySelectorAll('.copy-contact').forEach(button=>button.addEventListen
 }));
 
 let lang='az';
-function setLanguage(next){lang=next;document.documentElement.lang=lang;document.querySelectorAll('[data-az]').forEach(el=>el.textContent=el.dataset[lang]);buttons.forEach(b=>b.textContent=b.dataset[lang]);document.getElementById('lang-az').classList.toggle('active',lang==='az');document.getElementById('lang-en').classList.toggle('active',lang==='en');document.getElementById('lang-az').setAttribute('aria-pressed',String(lang==='az'));document.getElementById('lang-en').setAttribute('aria-pressed',String(lang==='en'));updatePageTitle();}
+function setLanguage(next,syncUrl=true){
+ lang=next;
+ document.querySelectorAll('[data-az]').forEach(el=>el.textContent=el.dataset[lang]);
+ buttons.forEach(b=>b.textContent=b.dataset[lang]);
+ document.getElementById('lang-az').classList.toggle('active',lang==='az');
+ document.getElementById('lang-en').classList.toggle('active',lang==='en');
+ document.getElementById('lang-az').setAttribute('aria-pressed',String(lang==='az'));
+ document.getElementById('lang-en').setAttribute('aria-pressed',String(lang==='en'));
+ if(syncUrl)navigateToView(document.querySelector('.view.active')?.id||'about');else updatePageTitle();
+}
 document.getElementById('lang-az').addEventListener('click',()=>setLanguage('az'));
 document.getElementById('lang-en').addEventListener('click',()=>setLanguage('en'));
 const lightThemeButton=document.getElementById('theme-light'),darkThemeButton=document.getElementById('theme-dark');
@@ -435,5 +483,8 @@ function replayIntroAnimations(){const animated=[document.querySelector('.hero h
 function setTheme(light){document.documentElement.classList.toggle('light',light);lightThemeButton.classList.toggle('active',light);darkThemeButton.classList.toggle('active',!light);lightThemeButton.setAttribute('aria-pressed',String(light));darkThemeButton.setAttribute('aria-pressed',String(!light));replayIntroAnimations();}
 lightThemeButton.addEventListener('click',()=>setTheme(true));
 darkThemeButton.addEventListener('click',()=>setTheme(false));
-updatePageTitle();
+const initialRoute=readRoute();
+setLanguage(initialRoute.language,false);
+navigateToView(initialRoute.view,true);
+if(initialRoute.needsNormalize)history.replaceState({view:initialRoute.view,lang:initialRoute.language},'',routePath(initialRoute.language,initialRoute.view));
 </script></body></html>
