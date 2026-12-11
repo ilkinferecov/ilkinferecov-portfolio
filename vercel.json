@@ -50,47 +50,5 @@
       "destination": "/certifications",
       "permanent": true
     }
-  ],
-  "rewrites": [
-    {
-      "source": "/haqqimda",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/bacariqlar",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/layiheler",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/cve-ler",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/sertifikatlar",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/about",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/skills",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/projects",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/cves",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/certifications",
-      "destination": "/index.html"
-    }
   ]
 }
