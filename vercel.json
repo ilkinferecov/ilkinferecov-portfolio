@@ -49,6 +49,11 @@
       "source": "/en/certifications",
       "destination": "/certifications",
       "permanent": true
+    },
+    {
+      "source": "/certificates",
+      "destination": "/certifications",
+      "permanent": true
     }
   ]
 }
