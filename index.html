@@ -504,5 +504,9 @@ setLanguage(initialRoute.language,false);
 if(location.pathname!=='/'){
  navigateToView(initialRoute.view,true);
  if(initialRoute.needsNormalize)history.replaceState({view:initialRoute.view,lang:initialRoute.language},'',routePath(initialRoute.language,initialRoute.view));
-}else{updatePageTitle();}
+}else{
+ buttons.forEach(b=>b.classList.toggle('active',b.dataset.view==='about'));
+ views.forEach(v=>{v.classList.toggle('active',v.id==='about');if(v.id==='about')animateSection(v);});
+ updatePageTitle();
+}
 </script></body></html>
