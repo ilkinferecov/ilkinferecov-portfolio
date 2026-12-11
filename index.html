@@ -400,7 +400,7 @@ function animateSection(view){
   cards.forEach(card=>cardObserver.observe(card));
 }
 const seoContent={
- about:{az:{title:'İlkin Fərəcov | Kibertəhlükəsizlik, Pentest və Red Team',description:'İlkin Fərəcov — kibertəhlükəsizlik mütəxəssisi. Penetrasiya testləri, Red Team, CVE araşdırmaları və praktiki təhlükəsizlik layihələri.'},en:{title:'Ilkin Ferecov | Cybersecurity, Penetration Testing & Red Team',description:'Ilkin Ferecov — cybersecurity specialist focused on penetration testing, Red Team operations, vulnerability research, and hands-on security projects.'}},
+ about:{az:{title:'İlkin Fərəcov | Kibertəhlükəsizlik, Pentest və Red Team',description:'İlkin Fərəcov — kibertəhlükəsizlik mütəxəssisi. Penetrasiya testləri, Red Team, CVE araşdırmaları və praktiki təhlükəsizlik layihələri.'},en:{title:'Ilkin Ferecov | Cybersecurity & Red Team',description:'Ilkin Ferecov — cybersecurity specialist focused on penetration testing, Red Team operations, vulnerability research, and hands-on security projects.'}},
  skills:{az:{title:'Bacarıqlar (Skills) | İlkin Fərəcov',description:'İlkin Fərəcovun kibertəhlükəsizlik, şəbəkə, Linux, veb tətbiq təhlükəsizliyi və Active Directory üzrə texniki bacarıqları.'},en:{title:'Skills | Ilkin Ferecov',description:'Technical skills in cybersecurity, network and Linux penetration testing, web application security, and Active Directory.'}},
  projects:{az:{title:'Layihələr (Projects) | İlkin Fərəcov',description:'İlkin Fərəcovun Red Team, server və veb tətbiq penetrasiya testləri, Active Directory və təhlükəsizlik araşdırmaları üzrə layihələri.'},en:{title:'Projects | Ilkin Ferecov',description:'Hands-on cybersecurity projects by Ilkin Ferecov, including Red Team engagements, server and web application penetration testing, and Active Directory labs.'}},
  cve:{az:{title:'CVE-lər (CVEs) | İlkin Fərəcov',description:'İlkin Fərəcovun açıqlanmış zəifliklər, CVE qeydləri və kibertəhlükəsizlik araşdırmaları.'},en:{title:'CVEs & Vulnerability Research | Ilkin Ferecov',description:'CVE disclosures, vulnerability research, and security findings by Ilkin Ferecov.'}},
@@ -443,7 +443,7 @@ function readRoute(){
  if(enRoutes[candidate])return {language:'en',view:enRoutes[candidate],needsNormalize:false};
  return {language:'az',view:'about',needsNormalize:true};
 }
-buttons.forEach(b=>b.addEventListener('click',event=>{event.preventDefault();navigateToView(b.dataset.view);}));
+buttons.forEach(b=>b.addEventListener('click',event=>{if(!document.getElementById(b.dataset.view))return;event.preventDefault();navigateToView(b.dataset.view);}));
 window.addEventListener('popstate',()=>{const route=readRoute();setLanguage(route.language,false);navigateToView(route.view,true);});
 
 const aboutContact=document.querySelector('.about-contact');
