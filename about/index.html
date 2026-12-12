@@ -255,16 +255,15 @@ nav a.active:after{
 .copy-contact:hover,.copy-contact:focus-visible{color:var(--text)}
 .copy-contact svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .copy-status{position:absolute;right:12px;bottom:14px;font:9px "DM Mono",monospace;color:var(--accent)}
-.contact-reveal{opacity:0;transform:translateY(18px);transition:opacity .65s cubic-bezier(.2,.7,.2,1),transform .65s cubic-bezier(.2,.7,.2,1)}
-.contact-reveal.is-visible{opacity:1;transform:translateY(0)}
+.contact-reveal{opacity:1;transform:none;transition:opacity .65s cubic-bezier(.2,.7,.2,1),transform .65s cubic-bezier(.2,.7,.2,1)}
+.about-contact.contact-anim-pending .contact-reveal{opacity:0;transform:translateY(18px)}
+.about-contact.contact-started .contact-reveal{opacity:1;transform:translateY(0)}
 .about-contact .contact-copy{transition-delay:0s}
 .contact-links .contact-link:nth-child(1){transition-delay:.18s}
 .contact-links .contact-link:nth-child(2){transition-delay:.38s}
 .contact-links .contact-link:nth-child(3){transition-delay:.58s}
 .contact-links .contact-link:nth-child(4){transition-delay:.78s}
 .contact-links .contact-link:nth-child(5){transition-delay:.98s}
-.about-contact.contact-started .contact-copy{opacity:1;transform:translateY(0)}
-.contact-links .contact-link.is-visible{opacity:1;transform:translateY(0)}
 @media(max-width:900px){.contact-links{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){.about-contact{margin-top:54px;padding-top:23px}.contact-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.contact-link{min-height:142px;padding:13px 11px}.contact-link small{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.contact-link,.contact-reveal{transition:none}.contact-link:hover{transform:none}.contact-reveal{opacity:1;transform:none}}
@@ -432,10 +431,13 @@ if(aboutContact){
   const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(reduceMotion){
     aboutContact.classList.add('contact-started');
-    aboutContact.querySelectorAll('.contact-link').forEach(card=>card.classList.add('is-visible'));
   }else{
-    // Let the About introduction and specialization blocks finish first.
-    window.setTimeout(()=>{aboutContact.classList.add('contact-started');aboutContact.querySelectorAll('.contact-link').forEach(card=>card.classList.add('is-visible'));},3500);
+    // Only hide the content after JS has initialized; it remains visible if scripts fail.
+    aboutContact.classList.add('contact-anim-pending');
+    window.setTimeout(()=>{
+      aboutContact.classList.remove('contact-anim-pending');
+      aboutContact.classList.add('contact-started');
+    },3500);
   }
 }
 document.querySelectorAll('.copy-contact').forEach(button=>button.addEventListener('click',async()=>{
