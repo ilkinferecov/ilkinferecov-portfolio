@@ -253,7 +253,7 @@ nav a.active:after{
 .copy-contact:hover,.copy-contact:focus-visible{color:var(--text)}
 .copy-contact svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .copy-status{position:absolute;right:12px;bottom:14px;font:9px "DM Mono",monospace;color:var(--accent)}
-.contact-reveal{opacity:0;transform:translateY(18px);transition:opacity .65s cubic-bezier(.2,.7,.2,1),transform .65s cubic-bezier(.2,.7,.2,1)}
+.contact-reveal{opacity:1;transform:translateY(0);transition:opacity .65s cubic-bezier(.2,.7,.2,1),transform .65s cubic-bezier(.2,.7,.2,1)}
 .contact-reveal.is-visible{opacity:1;transform:translateY(0)}
 .about-contact .contact-copy{transition-delay:0s}
 .contact-links .contact-link:nth-child(1){transition-delay:.18s}
@@ -274,6 +274,9 @@ nav a.active:after{
 
 /* Compact, balanced content cards */
 .skill-card{padding:19px 21px 18px}.skill-card h3{font-size:16px;margin-bottom:12px}.skill-points{gap:8px}.item{padding:14px 16px;min-height:72px}.project-card{padding:19px 21px 18px}.project-card h3{font-size:15.5px;margin-bottom:8px}.project-card>p{font-size:11.5px;line-height:1.75}.cert-card{padding:18px 20px 17px}.cert-card h3{font-size:15.5px}.cert-card p{font-size:11.5px;line-height:1.7}.cert-verify{margin-top:12px;padding:7px 11px}@media(max-width:560px){.skill-card{padding:16px 15px}.item{padding:13px 14px;min-height:0}.project-card{padding:16px 15px}.cert-card{padding:16px 15px}.project-card h3,.cert-card h3{font-size:14.5px}}
+
+/* Visibility safeguard: contact content must never remain hidden if animation JS fails. */
+.about-contact .contact-copy,.about-contact .contact-link{opacity:1!important;transform:none!important;visibility:visible!important}
 </style></head>
 <body><div class="shell">
 <header><div class="brand-space" aria-hidden="true"></div>
