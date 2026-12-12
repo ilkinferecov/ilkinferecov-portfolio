@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /terminal
+
+Sitemap: https://ilkinferecov.com/sitemap.xml
