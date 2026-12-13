@@ -80,6 +80,20 @@
 <meta name="application-name" content="İlkin Fərəcov">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+(function(){
+  try {
+    var savedTheme = localStorage.getItem('portfolio-theme');
+    if (savedTheme === 'light') {
+      document.documentElement.classList.add('light');
+      document.documentElement.style.colorScheme = 'light';
+    } else {
+      document.documentElement.classList.remove('light');
+      document.documentElement.style.colorScheme = 'dark';
+    }
+  } catch (_) {}
+})();
+</script>
 <style>
 :root{color-scheme:dark;--bg:#000000;--panel:#080808;--text:#f5f5f5;--muted:#858585;--line:#1b1b1b;--accent:#d0d0d0;--soft:#0d0d0d}
 :root.light{color-scheme:light;--bg:#F7F7F5;--panel:#FFFFFF;--text:#171918;--muted:#6D726F;--line:#E7E8E4;--accent:#536B5B;--soft:#F0F1EE}
@@ -503,10 +517,14 @@ function setTheme(light){
  darkThemeButton.classList.toggle('active',!light);
  lightThemeButton.setAttribute('aria-pressed',String(light));
  darkThemeButton.setAttribute('aria-pressed',String(!light));
+ try { localStorage.setItem('portfolio-theme', light ? 'light' : 'dark'); } catch (_) {}
 }
 window.setPortfolioTheme=mode=>setTheme(mode==='light');
 lightThemeButton.addEventListener('click',()=>setTheme(true));
 darkThemeButton.addEventListener('click',()=>setTheme(false));
+let preferredTheme='dark';
+try { preferredTheme=localStorage.getItem('portfolio-theme')==='light'?'light':'dark'; } catch (_) {}
+setTheme(preferredTheme==='light');
 const initialRoute=readRoute();
 setLanguage(initialRoute.language,false);
 if(location.pathname!=='/'){
