@@ -535,4 +535,44 @@ if(location.pathname!=='/'){
  views.forEach(v=>{v.classList.toggle('active',v.id==='about');if(v.id==='about')animateSection(v);});
  updatePageTitle();
 }
+</script>
+<script>
+(function () {
+  var root = document.documentElement;
+  var lightButton = document.getElementById('theme-light');
+  var darkButton = document.getElementById('theme-dark');
+  if (!lightButton || !darkButton) return;
+
+  function applyTheme(mode) {
+    var light = mode === 'light';
+    root.classList.toggle('light', light);
+    root.style.colorScheme = light ? 'light' : 'dark';
+    var values = light
+      ? {bg:'#F7F6F2',panel:'#FFFEFB',text:'#171916',muted:'#686D67',line:'#E6E5DE',accent:'#617563',soft:'#F1F1EB'}
+      : {bg:'#000000',panel:'#080808',text:'#f5f5f5',muted:'#858585',line:'#1b1b1b',accent:'#d0d0d0',soft:'#0d0d0d'};
+    Object.keys(values).forEach(function (key) {
+      root.style.setProperty('--' + key, values[key]);
+    });
+    lightButton.classList.toggle('active', light);
+    darkButton.classList.toggle('active', !light);
+    lightButton.setAttribute('aria-pressed', String(light));
+    darkButton.setAttribute('aria-pressed', String(!light));
+    try { localStorage.setItem('portfolio-theme', light ? 'light' : 'dark'); } catch (e) {}
+  }
+
+  lightButton.addEventListener('click', function (event) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    applyTheme('light');
+  }, true);
+  darkButton.addEventListener('click', function (event) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    applyTheme('dark');
+  }, true);
+
+  var saved = 'dark';
+  try { saved = localStorage.getItem('portfolio-theme') === 'light' ? 'light' : 'dark'; } catch (e) {}
+  applyTheme(saved);
+})();
 </script></body></html>
