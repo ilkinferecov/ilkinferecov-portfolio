@@ -530,11 +530,15 @@ document.querySelectorAll('.copy-contact').forEach(button=>button.addEventListen
 }));
 
 let lang='az';
+function applyLocalizedName(){
+ const heroName=document.querySelector('.hero h1 .name-text');
+ const name=heroName?.querySelector(':scope > span:first-child');
+ if(name)name.textContent=lang==='en'?'Ilkin Farajov':'İlkin Fərəcov';
+}
 function setLanguage(next,syncUrl=true){
  lang=next;
- document.querySelectorAll('[data-az]').forEach(el=>el.textContent=el.dataset[lang]);
- const heroName=document.querySelector('.hero h1 .name-text > span:first-child');
- if(heroName)heroName.textContent=lang==='en'?'Ilkin Farajov':'İlkin Fərəcov';
+ document.querySelectorAll('[data-az]').forEach(el=>{if(el.dataset[lang]!==undefined)el.textContent=el.dataset[lang];});
+ applyLocalizedName();
  buttons.forEach(b=>{b.textContent=b.dataset[lang];b.href=routePath(lang,b.dataset.view);});
  const azLink=document.getElementById('lang-az'),enLink=document.getElementById('lang-en');
  azLink.classList.toggle('active',lang==='az');
@@ -563,6 +567,7 @@ window.setPortfolioTheme=mode=>setTheme(mode==='light');
 setTheme(false);
 const initialRoute=readRoute();
 setLanguage(initialRoute.language,false);
+window.addEventListener('pageshow',()=>{const currentRoute=readRoute();setLanguage(currentRoute.language,false);});
 if(location.pathname!=='/'){
  navigateToView(initialRoute.view,true);
  if(initialRoute.needsNormalize)history.replaceState({view:initialRoute.view,lang:initialRoute.language},'',routePath(initialRoute.language,initialRoute.view));
