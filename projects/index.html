@@ -456,7 +456,8 @@ function applyLocalizedName(){
  if(name)name.textContent=lang==='en'?'Ilkin Farajov':'İlkin Fərəcov';
 }
 function setLanguage(next,syncUrl=true){
- lang=next;
+  lang=next;
+  try{localStorage.setItem('portfolio-language',lang);}catch(_){};
  document.querySelectorAll('[data-az]').forEach(el=>{if(el.dataset[lang]!==undefined)el.textContent=el.dataset[lang];});
  applyLocalizedName();
  buttons.forEach(b=>{b.textContent=b.dataset[lang];b.href=routePath(lang,b.dataset.view);});
@@ -474,8 +475,9 @@ function setTheme(light){document.documentElement.classList.toggle('light',light
 lightThemeButton.addEventListener('click',()=>setTheme(true));
 darkThemeButton.addEventListener('click',()=>setTheme(false));
 const initialRoute=readRoute();
-setLanguage(initialRoute.language,false);
-window.addEventListener('pageshow',()=>{const currentRoute=readRoute();setLanguage(currentRoute.language,false);});
+ try{const savedLanguage=localStorage.getItem('portfolio-language');if(savedLanguage==='az'||savedLanguage==='en')initialRoute.language=savedLanguage;}catch(_){}
+ setLanguage(initialRoute.language,false);
+window.addEventListener('pageshow',()=>{const currentRoute=readRoute();try{const savedLanguage=localStorage.getItem('portfolio-language');if(savedLanguage==='az'||savedLanguage==='en')currentRoute.language=savedLanguage;}catch(_){}setLanguage(currentRoute.language,false);navigateToView(currentRoute.view,true);});
 navigateToView(initialRoute.view,true);
 if(initialRoute.needsNormalize)history.replaceState({view:initialRoute.view,lang:initialRoute.language},'',routePath(initialRoute.language,initialRoute.view));
 </script></body></html>
