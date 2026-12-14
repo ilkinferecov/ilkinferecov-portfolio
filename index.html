@@ -521,9 +521,8 @@ function setTheme(light){
 window.setPortfolioTheme=mode=>setTheme(mode==='light');
 lightThemeButton.addEventListener('click',()=>setTheme(true));
 darkThemeButton.addEventListener('click',()=>setTheme(false));
-let preferredTheme='dark';
-try { preferredTheme=localStorage.getItem('portfolio-theme')==='light'?'light':'dark'; } catch (_) {}
-setTheme(preferredTheme==='light');
+// Start every fresh page load in dark mode.
+setTheme(false);
 const initialRoute=readRoute();
 setLanguage(initialRoute.language,false);
 if(location.pathname!=='/'){
