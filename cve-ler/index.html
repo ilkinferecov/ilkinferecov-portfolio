@@ -453,6 +453,7 @@ function applyLocalizedName(){
 function setLanguage(next,syncUrl=true){
   lang=next;
   try{localStorage.setItem('portfolio-language',lang);}catch(_){};
+  try{localStorage.setItem('portfolio-language',lang);}catch(_){};
  document.querySelectorAll('[data-az]').forEach(el=>{if(el.dataset[lang]!==undefined)el.textContent=el.dataset[lang];});
  applyLocalizedName();
  buttons.forEach(b=>{b.textContent=b.dataset[lang];b.href=routePath(lang,b.dataset.view);});
