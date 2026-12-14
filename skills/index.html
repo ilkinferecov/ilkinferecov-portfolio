@@ -276,7 +276,33 @@ nav a.active:after{
 
 /* Compact, balanced content cards */
 .skill-card{padding:19px 21px 18px}.skill-card h3{font-size:16px;margin-bottom:12px}.skill-points{gap:8px}.item{padding:14px 16px;min-height:72px}.project-card{padding:19px 21px 18px}.project-card h3{font-size:15.5px;margin-bottom:8px}.project-card>p{font-size:11.5px;line-height:1.75}.cert-card{padding:18px 20px 17px}.cert-card h3{font-size:15.5px}.cert-card p{font-size:11.5px;line-height:1.7}.cert-verify{margin-top:12px;padding:7px 11px}@media(max-width:560px){.skill-card{padding:16px 15px}.item{padding:13px 14px;min-height:0}.project-card{padding:16px 15px}.cert-card{padding:16px 15px}.project-card h3,.cert-card h3{font-size:14.5px}}
-</style></head>
+</style><script>
+(function(){
+  function applyTheme(mode){
+    var light = mode === 'light';
+    var root = document.documentElement;
+    root.classList.toggle('light', light);
+    root.style.colorScheme = light ? 'light' : 'dark';
+    var lightButton = document.getElementById('theme-light');
+    var darkButton = document.getElementById('theme-dark');
+    if (lightButton) {
+      lightButton.classList.toggle('active', light);
+      lightButton.setAttribute('aria-pressed', String(light));
+    }
+    if (darkButton) {
+      darkButton.classList.toggle('active', !light);
+      darkButton.setAttribute('aria-pressed', String(!light));
+    }
+  }
+  document.addEventListener('click', function(event){
+    var target = event.target;
+    var button = target && target.closest ? target.closest('#theme-light, #theme-dark') : null;
+    if (!button) return;
+    applyTheme(button.id === 'theme-light' ? 'light' : 'dark');
+  }, true);
+})();
+</script>
+</head>
 <body><div class="shell">
 <header><div class="brand-space" aria-hidden="true"></div>
 <nav aria-label="Main navigation"><a href="/haqqimda" data-view="about" data-az="Haqqımda (About)" data-en="About (Haqqımda)">About</a><a class="active" href="/bacariqlar" data-view="skills" data-az="Bacarıqlar (Skills)" data-en="Skills (Bacarıqlar)">Skills</a><a href="/layiheler" data-view="projects" data-az="Layihələr (Projects)" data-en="Projects (Layihələr)">Projects</a><a href="/cve-ler" data-view="cve" data-az="CVE-lər (CVEs)" data-en="CVEs (CVE-lər)" aria-label="CVE-lər / CVEs">CVEs</a><a href="/sertifikatlar" data-view="certs" data-az="Sertifikatlar (Certifications)" data-en="Certifications (Sertifikatlar)">Certifications</a></nav>
