@@ -351,6 +351,31 @@ function updatePageTitle(){
  azLanguageLink.href=routePath('az',view);
  enLanguageLink.href=routePath('en',view);
  document.title=data.title;
+ const displayName=lang==='en'?'Ilkin Farajov':'İlkin Fərəcov';
+ const siteName=document.querySelector('meta[property="og:site_name"]');
+ if(siteName)siteName.content=displayName;
+ const authorMeta=document.querySelector('meta[name="author"]');
+ if(authorMeta)authorMeta.content=displayName;
+ const appName=document.querySelector('meta[name="application-name"]');
+ if(appName)appName.content=displayName;
+ const imageAlt=document.querySelector('meta[property="og:image:alt"]');
+ if(imageAlt)imageAlt.content=lang==='en'?'Ilkin Farajov — Cybersecurity, Penetration Testing and Red Team portfolio':'İlkin Fərəcov — Cybersecurity, Penetration Testing and Red Team portfolio';
+ document.querySelectorAll('script[type="application/ld+json"]').forEach(script=>{
+  try{
+   const schema=JSON.parse(script.textContent);
+   const updateNames=value=>{
+    if(!value||typeof value!=='object')return;
+    Object.keys(value).forEach(key=>{
+     if(key==='name'&&typeof value[key]==='string'){
+      if(value[key]==='İlkin Fərəcov')value[key]=displayName;
+      else if(value[key]==='İlkin Fərəcov — Kibertəhlükəsizlik Portfolio')value[key]=lang==='en'?'Ilkin Farajov — Cybersecurity Portfolio':'İlkin Fərəcov — Kibertəhlükəsizlik Portfolio';
+     }else updateNames(value[key]);
+    });
+   };
+   updateNames(schema);
+   script.textContent=JSON.stringify(schema,null,2);
+  }catch(error){}
+ });
  document.documentElement.lang=lang;
  document.querySelector('meta[name="description"]').content=data.description;
  document.querySelector('meta[property="og:title"]').content=data.title;
