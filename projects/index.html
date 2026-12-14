@@ -428,6 +428,8 @@ let lang='az';
 function setLanguage(next,syncUrl=true){
  lang=next;
  document.querySelectorAll('[data-az]').forEach(el=>el.textContent=el.dataset[lang]);
+ const heroName=document.querySelector('.hero h1 .name-text > span:first-child');
+ if(heroName)heroName.textContent=lang==='en'?'Ilkin Farajov':'İlkin Fərəcov';
  buttons.forEach(b=>{b.textContent=b.dataset[lang];b.href=routePath(lang,b.dataset.view);});
  const azLink=document.getElementById('lang-az'),enLink=document.getElementById('lang-en');
  azLink.classList.toggle('active',lang==='az');
