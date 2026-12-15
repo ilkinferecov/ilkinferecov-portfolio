@@ -45,6 +45,29 @@ h1{font:700 clamp(30px,4vw,48px)/1.12 "Plus Jakarta Sans",sans-serif;letter-spac
 .bottom{position:fixed;left:clamp(24px,7vw,108px);right:clamp(24px,7vw,108px);bottom:25px;display:flex;justify-content:space-between;color:var(--muted);font-size:9px;letter-spacing:.1em;text-transform:uppercase}
 @media(max-width:680px){.top{height:72px;padding:0 22px}main{min-height:calc(100vh - 72px);padding:50px 24px 90px}.layout{grid-template-columns:1fr;gap:30px}.visual{min-height:0;border-right:0;border-bottom:1px solid var(--line);padding-bottom:24px}.visual:before{top:0}.code{font-size:clamp(130px,39vw,210px);margin:20px 0 15px -7px}.label{margin-bottom:15px}.description{font-size:11px}.actions{margin-top:27px}.bottom{left:24px;right:24px;bottom:18px;font-size:8px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+
+/* accent + card interaction + CVE status + writing (2026-12-15) */
+:root{--accent:#34D399}
+:root.light{--accent:#2E7D5B}
+:root.light .project-link:hover,:root.light .cert-verify:hover,:root.light .social-list a:hover{color:var(--accent)}
+.project-top small{color:var(--accent)}
+.skill-number{color:var(--accent)}
+:root.light .kicker,:root.light .skill-number,:root.light .project-top small{color:var(--accent)}
+:root.light .skill-card:hover,:root.light .project-card:hover,:root.light .cert-card:hover{border-color:var(--accent)}
+:root.light nav a.active:after{background:var(--accent)}
+.project-card,.cert-card,.skill-card{transition:border-color .22s ease,transform .22s ease,box-shadow .22s ease}
+.project-card:hover,.cert-card:hover,.skill-card:hover{border-color:var(--accent);transform:translateY(-4px)}
+:root:not(.light) .project-card:hover,:root:not(.light) .cert-card:hover,:root:not(.light) .skill-card:hover{box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 0 1px rgba(52,211,153,.35)}
+.project-tags span.status-pill{color:var(--accent);border-color:var(--accent)}
+.status-pill:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:1px;animation:status-pulse 1.6s ease-in-out infinite}
+@keyframes status-pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.cve-status{margin-top:30px;max-width:1100px}
+.writing{margin-top:76px;padding-top:27px;border-top:1px solid var(--line);max-width:1100px}
+.writing h2{font:600 26px/1.2 "Plus Jakarta Sans",Arial,sans-serif;letter-spacing:-.035em;margin:0 0 20px}
+a.project-card{display:block;color:var(--text);text-decoration:none}
+.writing-more{display:inline-block;margin-top:16px;color:var(--muted);font:500 11px "DM Mono",monospace;text-decoration:none;transition:color .2s}
+.writing-more:hover{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){.project-card,.cert-card,.skill-card{transition:none}.project-card:hover,.cert-card:hover,.skill-card:hover{transform:none}.status-pill:before{animation:none}}
 </style>
 </head>
 <body>
