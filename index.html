@@ -500,7 +500,7 @@ function readRoute(){
  return {language:'az',view:'about',needsNormalize:true};
 }
 buttons.forEach(b=>b.addEventListener('click',event=>{if(!document.getElementById(b.dataset.view))return;event.preventDefault();navigateToView(b.dataset.view);}));
-window.addEventListener('popstate',()=>{const route=readRoute();setLanguage(route.language,false);navigateToView(route.view,true);});
+window.addEventListener('popstate',()=>{const route=readRoute();try{const savedLanguage=localStorage.getItem('portfolio-language');if(savedLanguage==='az'||savedLanguage==='en')route.language=savedLanguage;}catch(_){}setLanguage(route.language,false);navigateToView(route.view,true);});
 
 const aboutContact=document.querySelector('.about-contact');
 if(aboutContact){
