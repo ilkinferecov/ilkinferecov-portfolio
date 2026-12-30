@@ -96,4 +96,22 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ilkinferecov.com/certifications"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ilkinferecov.com/sertifikatlar"/>
   </url>
+  <url>
+    <loc>https://ilkinferecov.com/bug-bounty</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="az" href="https://ilkinferecov.com/bug-bounty"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ilkinferecov.com/hall-of-fame"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ilkinferecov.com/bug-bounty"/>
+  </url>
+  <url>
+    <loc>https://ilkinferecov.com/hall-of-fame</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="az" href="https://ilkinferecov.com/bug-bounty"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ilkinferecov.com/hall-of-fame"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ilkinferecov.com/bug-bounty"/>
+  </url>
 </urlset>

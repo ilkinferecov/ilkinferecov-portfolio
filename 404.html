@@ -69,6 +69,7 @@ a.project-card{display:block;color:var(--text);text-decoration:none}
 .writing-more:hover{color:var(--accent)}
 @media (prefers-reduced-motion:reduce){.project-card,.cert-card,.skill-card{transition:none}.project-card:hover,.cert-card:hover,.skill-card:hover{transform:none}.status-pill:before{animation:none}}
 </style>
+<script>try{if(localStorage.getItem('portfolio-theme')==='light')document.documentElement.classList.add('light')}catch(_){}</script>
 </head>
 <body>
 <header class="top">
@@ -102,7 +103,9 @@ function setLanguage(lang){document.documentElement.lang=lang;document.querySele
 az.addEventListener('click',()=>setLanguage('az'));en.addEventListener('click',()=>setLanguage('en'));
 const light=document.getElementById('light'),dark=document.getElementById('dark');
 function setTheme(isLight){document.documentElement.classList.toggle('light',isLight);light.classList.toggle('active',isLight);dark.classList.toggle('active',!isLight);light.setAttribute('aria-pressed',String(isLight));dark.setAttribute('aria-pressed',String(!isLight));}
-light.addEventListener('click',()=>setTheme(true));dark.addEventListener('click',()=>setTheme(false));
+const chooseTheme=isLight=>{setTheme(isLight);try{localStorage.setItem('portfolio-theme',isLight?'light':'dark')}catch(_){}};
+light.addEventListener('click',()=>chooseTheme(true));dark.addEventListener('click',()=>chooseTheme(false));
+setTheme(document.documentElement.classList.contains('light'));
 document.getElementById('year').textContent=new Date().getFullYear();
 </script>
 </body>

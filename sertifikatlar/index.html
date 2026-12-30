@@ -317,20 +317,30 @@ a.project-card{display:block;color:var(--text);text-decoration:none}
       darkButton.setAttribute('aria-pressed', String(!light));
     }
   }
+  function restoreTheme(){
+    var saved = null;
+    try { saved = localStorage.getItem('portfolio-theme'); } catch (_) {}
+    applyTheme(saved === 'light' ? 'light' : 'dark');
+  }
+  restoreTheme();
+  document.addEventListener('DOMContentLoaded', restoreTheme);
+  window.addEventListener('pageshow', restoreTheme);
   document.addEventListener('click', function(event){
     var target = event.target;
     var button = target && target.closest ? target.closest('#theme-light, #theme-dark') : null;
     if (!button) return;
-    applyTheme(button.id === 'theme-light' ? 'light' : 'dark');
+    var mode = button.id === 'theme-light' ? 'light' : 'dark';
+    applyTheme(mode);
+    try { localStorage.setItem('portfolio-theme', mode); } catch (_) {}
   }, true);
 })();
 </script>
 </head>
 <body><div class="shell">
 <header><div class="brand-space" aria-hidden="true"></div>
-<nav aria-label="Main navigation"><a href="/haqqimda" data-view="about" data-az="Haqqımda (About)" data-en="About (Haqqımda)">Haqqımda</a><a href="/bacariqlar" data-view="skills" data-az="Bacarıqlar (Skills)" data-en="Skills (Bacarıqlar)">Bacarıqlar</a><a href="/layiheler" data-view="projects" data-az="Layihələr (Projects)" data-en="Projects (Layihələr)">Layihələr</a><a href="/cve-ler" data-view="cve" data-az="CVE-lər (CVEs)" data-en="CVEs (CVE-lər)" aria-label="CVE-lər / CVEs">CVE-lər</a><a class="active" href="/sertifikatlar" data-view="certs" data-az="Sertifikatlar (Certifications)" data-en="Certifications (Sertifikatlar)">Sertifikatlar</a></nav>
+<nav aria-label="Main navigation"><a href="/haqqimda" data-view="about" data-az="Haqqımda" data-en="About">Haqqımda</a><a href="/bacariqlar" data-view="skills" data-az="Bacarıqlar" data-en="Skills">Bacarıqlar</a><a href="/layiheler" data-view="projects" data-az="Layihələr" data-en="Projects">Layihələr</a><a href="/cve-ler" data-view="cve" data-az="CVE-lər" data-en="CVEs" aria-label="CVE-lər / CVEs">CVE-lər</a><a href="/bug-bounty" data-view="bounty" data-az="Bug Bounty" data-en="Bug Bounty">Bug Bounty</a><a class="active" href="/sertifikatlar" data-view="certs" data-az="Sertifikatlar" data-en="Certifications">Sertifikatlar</a></nav>
 <div class="utility"><div class="language-switch" role="group" aria-label="Language"><a id="lang-az" class="active" href="/sertifikatlar" aria-current="page">AZ</a><a id="lang-en" href="/certifications">EN</a></div><div class="theme-switch" role="group" aria-label="Appearance"><button id="theme-light" type="button" aria-label="Light mode" title="Light mode" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button><button id="theme-dark" class="active" type="button" aria-label="Dark mode" title="Dark mode" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z"/></svg></button></div></div></header>
-<main><section class="view active" id="certs"><div class="certs-wrap"><div class="kicker" data-az="Təlim və sertifikatlar" data-en="Training & credentials">Təlim və sertifikatlar</div><h1 class="section-title" data-az="Sertifikatlar (Certifications)" data-en="Certifications (Sertifikatlar)">Sertifikatlar</h1><p class="cert-intro" data-az="Kibertəhlükəsizlik, Red Team və penetrasiya testləri üzrə peşəkar sertifikatlarım və tamamladığım ixtisaslaşmış təlimlər." data-en="My professional certifications and completed specialized training in cybersecurity, Red Team, and penetration testing.">Kibertəhlükəsizlik, Red Team və penetrasiya testləri üzrə peşəkar sertifikatlarım və tamamladığım ixtisaslaşmış təlimlər.</p><div class="cert-list">
+<main><section class="view active" id="certs"><div class="certs-wrap"><div class="kicker" data-az="Təlim və sertifikatlar" data-en="Training & credentials">Təlim və sertifikatlar</div><h1 class="section-title" data-az="Sertifikatlar" data-en="Certifications">Sertifikatlar</h1><p class="cert-intro" data-az="Kibertəhlükəsizlik, Red Team və penetrasiya testləri üzrə peşəkar sertifikatlarım və tamamladığım ixtisaslaşmış təlimlər." data-en="My professional certifications and completed specialized training in cybersecurity, Red Team, and penetration testing.">Kibertəhlükəsizlik, Red Team və penetrasiya testləri üzrə peşəkar sertifikatlarım və tamamladığım ixtisaslaşmış təlimlər.</p><div class="cert-list">
 <article class="cert-card"><div class="cert-heading"><small>RED TEAM</small></div><h2>CRTA — Certified Red Team Analyst</h2><div class="cert-provider">CyberWarFare Labs</div><p data-az="Active Directory təhlükəsizliyi və Red Team texnikalarına yönəlmiş sertifikat." data-en="A certification focused on Active Directory security and Red Team techniques.">Active Directory təhlükəsizliyi və Red Team texnikalarına yönəlmiş sertifikat.</p><a class="cert-verify" href="https://labs.cyberwarfare.live/credential/achievement/6aa6fd1065159096bae2091f" target="_blank" rel="noreferrer"><b data-az="Yoxla" data-en="Verify">Yoxla</b> ↗</a></article>
 <article class="cert-card"><div class="cert-heading"><small>ACTIVE DIRECTORY</small></div><h2>AD-RTS — Active Directory Red Team Specialist</h2><div class="cert-provider">CyberWarFare Labs</div><p data-az="Active Directory Red Team texnikalarına yönəlmiş sertifikat." data-en="A certification focused on Active Directory Red Team techniques.">Active Directory Red Team texnikalarına yönəlmiş sertifikat.</p><a class="cert-verify" href="https://labs.cyberwarfare.live/credential/achievement/6aa9b7d7ce6365c3b48dab41" target="_blank" rel="noreferrer"><b data-az="Yoxla" data-en="Verify">Yoxla</b> ↗</a></article>
 <article class="cert-card"><div class="cert-heading"><small>WEB SECURITY</small></div><h2>Web-RTA — Web Red Team Analyst</h2><div class="cert-provider">CyberWarFare Labs</div><p data-az="Veb tətbiqlərin təhlükəsizlik testlərinə yönəlmiş sertifikat." data-en="A certification focused on web application security testing.">Veb tətbiqlərin təhlükəsizlik testlərinə yönəlmiş sertifikat.</p><a class="cert-verify" href="https://labs.cyberwarfare.live/credential/achievement/6ab41fe8ce6365c3b493b368" target="_blank" rel="noreferrer"><b data-az="Yoxla" data-en="Verify">Yoxla</b> ↗</a></article>
@@ -373,7 +383,8 @@ const seoContent={
  skills:{az:{title:'Bacarıqlar (Skills) | İlkin Fərəcov',description:'İlkin Fərəcovun şəbəkə və Linux pentest, veb tətbiq təhlükəsizliyi, Active Directory enumeration və privilege escalation üzrə texniki bacarıqları.'},en:{title:'Skills (Bacarıqlar) | Ilkin Farajov',description:'Penetration testing skills in network and Linux security, web application testing, Active Directory enumeration, and privilege escalation by Ilkin Farajov.'}},
  projects:{az:{title:'Layihələr (Projects) | İlkin Fərəcov',description:'İlkin Fərəcovun Red Team, server və veb tətbiq penetrasiya testləri, Active Directory laboratoriyası və kibertəhlükəsizlik araşdırmaları üzrə praktiki layihələri.'},en:{title:'Projects (Layihələr) | Ilkin Farajov',description:'Hands-on cybersecurity projects by Ilkin Farajov: Red Team exercises, server and web application penetration testing, Active Directory labs, and security research.'}},
  cve:{az:{title:'CVE-lər (CVEs) və Zəiflik Araşdırmaları | İlkin Fərəcov',description:'CVE və zəiflik araşdırmaları haqqında məlumat, CVE/CVSS anlayışları və məsuliyyətli açıqlama yanaşması.'},en:{title:'CVEs (CVE-lər) & Vulnerability Research | Ilkin Farajov',description:'Information on CVEs, vulnerability research, CVE/CVSS concepts, and responsible disclosure practices.'}},
- certs:{az:{title:'Sertifikatlar (Certifications) | İlkin Fərəcov',description:'İlkin Fərəcovun CRTA, AD-RTS, Web-RTA və Coursera kibertəhlükəsizlik, Red Team və penetrasiya testləri üzrə sertifikatları və təlimləri.'},en:{title:'Certifications (Sertifikatlar) | Ilkin Farajov',description:'Ilkin Farajov's CRTA, AD-RTS, Web-RTA, and Coursera training credentials in cybersecurity, Red Team, and penetration testing.'}}
+ bounty:{az:{title:'Bug Bounty və Hall of Fame | İlkin Fərəcov',description:'İlkin Fərəcovun USGS, SEC, ABMC və NASA zəiflik açıqlama proqramlarının Hall of Fame siyahılarındakı yeri və bug bounty araşdırmaları.'},en:{title:'Bug Bounty & Hall of Fame | Ilkin Farajov',description:'Ilkin Farajov in the Hall of Fame lists of the USGS, SEC, ABMC, and NASA vulnerability disclosure programs, plus ongoing bug bounty research.'}},
+ certs:{az:{title:'Sertifikatlar (Certifications) | İlkin Fərəcov',description:'İlkin Fərəcovun CRTA, AD-RTS, Web-RTA və Coursera kibertəhlükəsizlik, Red Team və penetrasiya testləri üzrə sertifikatları və təlimləri.'},en:{title:'Certifications (Sertifikatlar) | Ilkin Farajov',description:'Ilkin Farajov\'s CRTA, AD-RTS, Web-RTA, and Coursera training credentials in cybersecurity, Red Team, and penetration testing.'}}
 };
 function updatePageTitle(){
  const activeView=document.querySelector('.view.active');
@@ -421,8 +432,8 @@ function updatePageTitle(){
  const xdefault=document.createElement('link');xdefault.rel='alternate';xdefault.hreflang='x-default';xdefault.href='https://ilkinferecov.com/haqqimda';xdefault.dataset.hreflang='true';document.head.appendChild(xdefault);
 }
 function routePath(language,view){
- const azSlugs={about:'haqqimda',skills:'bacariqlar',projects:'layiheler',cve:'cve-ler',certs:'sertifikatlar'};
- const enSlugs={about:'about',skills:'skills',projects:'projects',cve:'cves',certs:'certifications'};
+ const azSlugs={about:'haqqimda',skills:'bacariqlar',projects:'layiheler',cve:'cve-ler',bounty:'bug-bounty',certs:'sertifikatlar'};
+ const enSlugs={about:'about',skills:'skills',projects:'projects',cve:'cves',bounty:'hall-of-fame',certs:'certifications'};
  return '/'+(language==='az'?azSlugs:enSlugs)[view];
 }
 function navigateToView(view,replace=false){
@@ -434,8 +445,8 @@ function navigateToView(view,replace=false){
 }
 function readRoute(){
  const candidate=location.pathname.split('/').filter(Boolean)[0]||'haqqimda';
- const azRoutes={haqqimda:'about',bacariqlar:'skills',layiheler:'projects','cve-ler':'cve',sertifikatlar:'certs'};
- const enRoutes={about:'about',skills:'skills',projects:'projects',cves:'cve',certifications:'certs'};
+ const azRoutes={haqqimda:'about',bacariqlar:'skills',layiheler:'projects','cve-ler':'cve','bug-bounty':'bounty',sertifikatlar:'certs'};
+ const enRoutes={about:'about',skills:'skills',projects:'projects',cves:'cve','hall-of-fame':'bounty',certifications:'certs'};
  if(azRoutes[candidate])return {language:'az',view:azRoutes[candidate],needsNormalize:false};
  if(enRoutes[candidate])return {language:'en',view:enRoutes[candidate],needsNormalize:false};
  return {language:'az',view:'about',needsNormalize:true};
