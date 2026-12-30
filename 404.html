@@ -69,7 +69,7 @@ a.project-card{display:block;color:var(--text);text-decoration:none}
 .writing-more:hover{color:var(--accent)}
 @media (prefers-reduced-motion:reduce){.project-card,.cert-card,.skill-card{transition:none}.project-card:hover,.cert-card:hover,.skill-card:hover{transform:none}.status-pill:before{animation:none}}
 </style>
-<script>try{if(localStorage.getItem('portfolio-theme')==='light')document.documentElement.classList.add('light')}catch(_){}</script>
+<script src="/assets/js/404-theme.js"></script>
 </head>
 <body>
 <header class="top">
@@ -91,22 +91,12 @@ a.project-card{display:block;color:var(--text);text-decoration:none}
 <p class="description" data-az="Axtardığın səhifə tapılmadı. Ünvanı yoxla və ya əsas səhifəyə qayıdaraq davam et." data-en="The page you're looking for couldn't be found. Check the address or return to the homepage to continue.">Axtardığın səhifə tapılmadı. Ünvanı yoxla və ya əsas səhifəyə qayıdaraq davam et.</p>
 <div class="actions">
 <a class="home" href="/"><span data-az="Ana səhifəyə qayıt" data-en="Return to homepage">Ana səhifəyə qayıt</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-<a class="back" href="javascript:history.back()" data-az="Əvvəlki səhifə" data-en="Go back">Əvvəlki səhifə</a>
+<a class="back" id="back" href="/" data-az="Əvvəlki səhifə" data-en="Go back">Əvvəlki səhifə</a>
 </div>
 </section>
 </div>
 </main>
 <footer class="bottom"><span>ILKIN FƏRƏCOV</span><span>© <span id="year"></span></span></footer>
-<script>
-const az=document.getElementById('az'),en=document.getElementById('en');
-function setLanguage(lang){document.documentElement.lang=lang;document.querySelectorAll('[data-az]').forEach(el=>el.textContent=el.dataset[lang]);az.classList.toggle('active',lang==='az');en.classList.toggle('active',lang==='en');az.setAttribute('aria-pressed',String(lang==='az'));en.setAttribute('aria-pressed',String(lang==='en'));document.title=lang==='az'?'404 — Səhifə tapılmadı | İlkin Fərəcov':'404 — Page not found | İlkin Fərəcov';}
-az.addEventListener('click',()=>setLanguage('az'));en.addEventListener('click',()=>setLanguage('en'));
-const light=document.getElementById('light'),dark=document.getElementById('dark');
-function setTheme(isLight){document.documentElement.classList.toggle('light',isLight);light.classList.toggle('active',isLight);dark.classList.toggle('active',!isLight);light.setAttribute('aria-pressed',String(isLight));dark.setAttribute('aria-pressed',String(!isLight));}
-const chooseTheme=isLight=>{setTheme(isLight);try{localStorage.setItem('portfolio-theme',isLight?'light':'dark')}catch(_){}};
-light.addEventListener('click',()=>chooseTheme(true));dark.addEventListener('click',()=>chooseTheme(false));
-setTheme(document.documentElement.classList.contains('light'));
-document.getElementById('year').textContent=new Date().getFullYear();
-</script>
+<script src="/assets/js/404.js"></script>
 </body>
 </html>
